@@ -19,7 +19,7 @@ if __name__ == "__main__":
         num = input()
         last_num = num[len(num) - 4:]
         
-        if check_prime(int(last_num)) == True:
+        if check_prime(int(last_num)):
             print("YES")
         else:
             print("NO")
