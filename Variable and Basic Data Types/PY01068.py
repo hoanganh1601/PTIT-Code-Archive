@@ -13,3 +13,4 @@ if __name__ == '__main__':
     arr = sorted(set(input().split()))
     res = []
     Try(0)
+    
