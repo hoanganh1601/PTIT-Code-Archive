@@ -1,30 +1,62 @@
-import math
 import sys
+from math import isqrt
+from itertools import islice
 
 MAXN = 2 * 10**6
-prime = [0] * (MAXN + 1)
 
-def init():
-    for i in range(2, math.isqrt(MAXN) + 1):
+
+def sieve():
+    prime = [2, 0] * (MAXN // 2)
+    prime.append(2)
+    prime[0] = 0
+
+    for i in range(3, isqrt(MAXN) + 1, 2):
         if prime[i] == 0:
-            for j in range(i * i, MAXN + 1, i):
-                if prime[j] == 0:
-                    prime[j] = i
+            start = i * i
+            step = 2 * i
+            cnt = (MAXN - start) // step + 1
+            prime[start::step] = [i] * cnt
+
+    return prime
+
+
+def build_dp(dp):
+    cache = list(range(100001))
 
     for i in range(2, MAXN + 1):
-        if prime[i] == 0:
-            prime[i] = i
+        p = dp[i]
 
-init()
-input = sys.stdin.buffer.readline
-n = int(input())
-res = 0
+        if p == 0:
+            dp[i] = i
+        else:
+            s = p + dp[i // p]
+            dp[i] = cache[s] if s <= 100000 else s
 
-for _ in range(n):
-    num = int(input())
+    return dp
 
-    while num > 1:
-        res += prime[num]
-        num //= prime[num]
 
-print(res)
+def solve():
+    input = sys.stdin.buffer
+    n = int(input.readline())
+
+    prime = sieve()
+    nums = map(int, islice(input, n))
+
+    if n < 150000:
+        res = 0
+
+        for x in nums:
+            while x > 1:
+                p = prime[x] if prime[x] else x
+                res += p
+                x //= p
+
+        print(res)
+
+    else:
+        dp = build_dp(prime)
+        print(sum(map(dp.__getitem__, nums)))
+
+
+if __name__ == "__main__":
+    solve()
