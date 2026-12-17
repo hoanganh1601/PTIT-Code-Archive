@@ -1,8 +1,6 @@
 import sys
 from decimal import Decimal, ROUND_HALF_UP
 input = sys.stdin.readline
-import sys
-from decimal import Decimal, ROUND_HALF
 
 class KhachHang:
     def __init__(self, stt, ten, cu, moi):
