@@ -15,6 +15,12 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.14.1</version>
+                <configuration>
+                    <excludes>
+                        <!-- HELLOJAR requires the external library supplied with the exercise. -->
+                        <exclude>ptit/code/lap_trinh_java_co_ban/hellojar/Main.java</exclude>
+                    </excludes>
+                </configuration>
             </plugin>
         </plugins>
     </build>

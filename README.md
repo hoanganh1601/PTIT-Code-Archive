@@ -41,7 +41,7 @@ Trong [`ptit/code`](Basic/src/main/java/ptit/code/), tên thư mục của mỗi
 | [Vào ra file](Basic/src/main/java/ptit/code/vao_ra_file/) | 60 | [J07002 – Tính tổng](Basic/src/main/java/ptit/code/vao_ra_file/j07002/) |
 | [Java Collections](Basic/src/main/java/ptit/code/collection/) | 17 | [J08020 – Kiểm tra dãy ngoặc đúng](Basic/src/main/java/ptit/code/collection/j08020/) |
 
-Số mã được tính theo thư mục, gồm cả bản nháp [HELLOJAR](Basic/src/main/java/ptit/code/lap_trinh_java_co_ban/hellojar/) chưa có lớp chạy. Kết quả biên dịch không xác nhận trạng thái chấm bài trên CODE PTIT.
+Số mã được tính theo thư mục. Riêng [HELLOJAR – Học phí](#chạy-riêng-hellojar) cần thư viện đi kèm đề bài. Kết quả biên dịch không xác nhận trạng thái chấm bài trên CODE PTIT.
 
 ## Đề thực hành
 
@@ -55,7 +55,7 @@ Mở các file trong [`docs/thuc-hanh`](docs/thuc-hanh/) bằng trình duyệt s
 
 ## Chạy bằng Maven
 
-Để biên dịch toàn bộ mã nguồn, mở terminal tại thư mục chứa `README.md` và chạy hai lệnh sau.
+Để biên dịch các bài bằng Maven, mở terminal tại thư mục chứa `README.md` và chạy hai lệnh sau. Maven bỏ qua riêng `HELLOJAR` vì kho mã không kèm thư viện của bài này.
 
 ```shell
 mvn -version
@@ -87,6 +87,14 @@ java -cp Basic/target/classes ptit.code.vao_ra_file.j07002.Main
 ```
 
 Kết quả là **`15`**, bằng `12 + 7 - 4`. Chương trình bỏ qua `PTIT` vì đây là chuỗi ký tự và `2147483648` vì giá trị này vượt giới hạn của kiểu `int`.
+
+### Chạy riêng HELLOJAR
+
+[Mã nguồn HELLOJAR](Basic/src/main/java/ptit/code/lap_trinh_java_co_ban/hellojar/Main.java) sử dụng `view.InvoiceView` và các lớp thuộc `vn.edu.ptit`. Khi có thư viện của đề, thay `duong-dan/thu-vien.jar` bằng đường dẫn tới file JAR và chạy từ thư mục gốc bằng JDK 25.
+
+```shell
+java -cp "duong-dan/thu-vien.jar" Basic/src/main/java/ptit/code/lap_trinh_java_co_ban/hellojar/Main.java
+```
 
 ## Chạy bằng IntelliJ IDEA
 
