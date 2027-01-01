@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 15 - Danh Sách Đồ Án Tốt Nghiệp (Java OOP)</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --border: #e2e8f0;
+            --code-bg: #0f172a;
+            --code-text: #e2e8f0;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #ffffff;
+            padding: 2rem;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+        }
+        header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+        main {
+            padding: 2rem;
+        }
+        section {
+            margin-bottom: 2rem;
+        }
+        section:last-child {
+            margin-bottom: 0;
+        }
+        h2 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        h3 {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin: 1rem 0 0.5rem;
+        }
+        p {
+            margin-bottom: 0.75rem;
+        }
+        ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        li {
+            margin-bottom: 0.35rem;
+        }
+        .io-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .io-box {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        .io-box h4 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.5rem;
+        }
+        pre {
+            font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .code-wrapper {
+            position: relative;
+            background: var(--code-bg);
+            color: var(--code-text);
+            border-radius: 8px;
+            padding: 1.25rem;
+            overflow-x: auto;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: #334155;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 0.35rem 0.75rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover {
+            background: #475569;
+        }
+        code {
+            font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+            background: #f1f5f9;
+            color: #be123c;
+            padding: 0.15rem 0.35rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .code-wrapper code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">BÀI 15</div>
+            <h1>Danh Sách Đồ Án Tốt Nghiệp</h1>
+        </header>
+
+        <main>
+            <section>
+                <h2>1. Đề bài</h2>
+                <p>Với danh sách liên lạc của sinh viên đã có trong bài <strong>DANH SÁCH LIÊN LẠC</strong>, văn phòng Khoa CNTT1 lập danh sách hướng dẫn đồ án tốt nghiệp. Mỗi giảng viên sẽ cho biết số sinh viên mình hướng dẫn, sau đó lần lượt là mã sinh viên rồi đến tên đồ án.</p>
+                <p>Hãy lập danh sách các đồ án tốt nghiệp trong đó ghi rõ: mã sinh viên, tên sinh viên, tên giảng viên, tên đồ án tốt nghiệp, số điện thoại.</p>
+            </section>
+
+            <section>
+                <h2>2. Dữ liệu đầu vào (Input – 2 file văn bản)</h2>
+                <h3>File <code>DANHSACH.in</code></h3>
+                <p>Không có số lượng sinh viên. Nhưng biết mỗi sinh viên ghi trên 5 dòng gồm:</p>
+                <ul>
+                    <li>Mã sinh viên</li>
+                    <li>Họ tên</li>
+                    <li>Lớp</li>
+                    <li>Email</li>
+                    <li>Số điện thoại (thiếu chữ số 0 ở đầu)</li>
+                </ul>
+
+                <h3>File <code>HUONGDAN.in</code></h3>
+                <p>Dòng đầu ghi số giảng viên tham gia hướng dẫn. Với mỗi giảng viên:</p>
+                <ul>
+                    <li>Dòng đầu ghi tên giảng viên, sau đó đến 1 số nguyên <code>N</code> (ở cuối dòng) cho biết số đồ án hướng dẫn.</li>
+                    <li>Tiếp theo là <code>N</code> dòng, mỗi dòng ghi mã sinh viên, sau đó đến tên đồ án (tên có thể dài đến 200 ký tự).</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>3. Kết quả đầu ra (Output – in ra màn hình)</h2>
+                <p>Ghi ra danh sách các đồ án đã sắp xếp theo <strong>mã sinh viên (thứ tự từ điển)</strong>. Các thông tin cần liệt kê gồm:</p>
+                <ul>
+                    <li>Mã sinh viên</li>
+                    <li>Tên sinh viên</li>
+                    <li>Tên giảng viên hướng dẫn</li>
+                    <li>Tên đồ án</li>
+                    <li>Số điện thoại (đã bổ sung chữ số 0 ở đầu)</li>
+                </ul>
+                <p>Các thông tin cách nhau 1 khoảng trống.</p>
+            </section>
+
+            <section>
+                <h2>4. Ví dụ</h2>
+                <div class="io-grid">
+                    <div class="io-box">
+                        <h4>Input – DANHSACH.in</h4>
+<pre>B21DCCN123
+Tran Van Toan
+D21CQCN01-B
+toantv@gmail.com
+987654321
+B21DCCN111
+Ly Van Binh
+D21CQCN01-B
+binhlv@gmail.com
+978652142
+B21DCAT661
+Hoang Tam Anh
+D21CQAT01-B
+anhht@gmail.com
+966554321</pre>
+                    </div>
+                    <div class="io-box">
+                        <h4>Input – HUONGDAN.in</h4>
+<pre>2
+Tran Van Nam 2
+B21DCCN111 Phat trien ung dung TMDT
+B21DCAT661 Xay dung ung dung quan ly ban hang
+Duong Tuan Anh 1
+B21DCCN123 Xay dung game nhap vai voi Unity 3D</pre>
+                    </div>
+                </div>
+                <div class="io-box">
+                    <h4>Output – In ra màn hình</h4>
+<pre>B21DCAT661 Hoang Tam Anh Tran Van Nam Xay dung ung dung quan ly ban hang 0966554321
+B21DCCN111 Ly Van Binh Tran Van Nam Phat trien ung dung TMDT 0978652142
+B21DCCN123 Tran Van Toan Duong Tuan Anh Xay dung game nhap vai voi Unity 3D 0987654321</pre>
+                </div>
+            </section>
+
+            <section>
+                <h2>5. Code Java OOP</h2>
+                <div class="code-wrapper">
+                    <button class="copy-btn" onclick="copyCode()">Copy</button>
+<pre><code id="java-code">import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Scanner;
+
+class SinhVien {
+    private String maSV;
+    private String hoTen;
+    private String lop;
+    private String email;
+    private String sdt;
+
+    public SinhVien(String maSV, String hoTen, String lop, String email, String sdt) {
+        this.maSV = maSV;
+        this.hoTen = hoTen;
+        this.lop = lop;
+        this.email = email;
+        this.sdt = "0" + sdt;
+    }
+
+    public String getHoTen() {
+        return hoTen;
+    }
+
+    public String getSdt() {
+        return sdt;
+    }
+}
+
+class DoAn implements Comparable&lt;DoAn&gt; {
+    private String maSV;
+    private String tenSV;
+    private String tenGV;
+    private String tenDoAn;
+    private String sdt;
+
+    public DoAn(String maSV, String tenSV, String tenGV, String tenDoAn, String sdt) {
+        this.maSV = maSV;
+        this.tenSV = tenSV;
+        this.tenGV = tenGV;
+        this.tenDoAn = tenDoAn;
+        this.sdt = sdt;
+    }
+
+    @Override
+    public int compareTo(DoAn other) {
+        return this.maSV.compareTo(other.maSV);
+    }
+
+    @Override
+    public String toString() {
+        return maSV + " " + tenSV + " " + tenGV + " " + tenDoAn + " " + sdt;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) throws FileNotFoundException {
+        Scanner scDanhSach = new Scanner(new File("DANHSACH.in"));
+        HashMap&lt;String, SinhVien&gt; mapSinhVien = new HashMap&lt;&gt;();
+
+        while (scDanhSach.hasNextLine()) {
+            String maSV = scDanhSach.nextLine().trim();
+            if (maSV.isEmpty()) continue;
+            String hoTen = scDanhSach.nextLine().trim();
+            String lop = scDanhSach.nextLine().trim();
+            String email = scDanhSach.nextLine().trim();
+            String sdt = scDanhSach.nextLine().trim();
+
+            mapSinhVien.put(maSV, new SinhVien(maSV, hoTen, lop, email, sdt));
+        }
+        scDanhSach.close();
+
+        Scanner scHuongDan = new Scanner(new File("HUONGDAN.in"));
+        ArrayList&lt;DoAn&gt; danhSachDoAn = new ArrayList&lt;&gt;();
+
+        if (scHuongDan.hasNextLine()) {
+            int soGiangVien = Integer.parseInt(scHuongDan.nextLine().trim());
+
+            for (int i = 0; i &lt; soGiangVien; i++) {
+                String dongGV = scHuongDan.nextLine().trim();
+                int lastSpace = dongGV.lastIndexOf(' ');
+                String tenGV = dongGV.substring(0, lastSpace);
+                int soDoAn = Integer.parseInt(dongGV.substring(lastSpace + 1));
+
+                for (int j = 0; j &lt; soDoAn; j++) {
+                    String maSV = scHuongDan.next();
+                    String tenDoAn = scHuongDan.nextLine().trim();
+
+                    SinhVien sv = mapSinhVien.get(maSV);
+                    if (sv != null) {
+                        danhSachDoAn.add(new DoAn(maSV, sv.getHoTen(), tenGV, tenDoAn, sv.getSdt()));
+                    }
+                }
+            }
+        }
+        scHuongDan.close();
+
+        Collections.sort(danhSachDoAn);
+        for (DoAn doAn : danhSachDoAn) {
+            System.out.println(doAn);
+        }
+    }
+}</code></pre>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function copyCode() {
+            const code = document.getElementById('java-code').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = 'Đã copy!';
+                setTimeout(() => btn.textContent = 'Copy', 1500);
+            });
+        }
+    </script>
+</body>
+</html>
