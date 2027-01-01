@@ -1,5 +1,6 @@
 package ptit.code.vao_ra_file.j07015;
 
+import java.io.BufferedInputStream;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -25,7 +26,7 @@ public class Main {
     public static void main(String[] args) throws IOException, ClassNotFoundException {
         sieve();
 
-        ObjectInputStream ois = new ObjectInputStream(new FileInputStream("SONGUYEN.in"));
+        ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream("SONGUYEN.in")));
         ArrayList<Integer> list = (ArrayList<Integer>) ois.readObject();
         ois.close();
 
