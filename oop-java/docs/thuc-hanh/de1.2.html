@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tổng Hợp Đề Bài Thực Hành Java OOP</title>
+    <style>
+        :root {
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-code: #0f172a;
+            --bg-io: #f1f5f9;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --text-code: #e2e8f0;
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --border: #e2e8f0;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .toc {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .toc h2 {
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .toc ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .toc a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .toc a:hover {
+            background: #dbeafe;
+            transform: translateY(-1px);
+        }
+
+        .problem-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .problem-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .problem-title {
+            font-size: 1.45rem;
+            color: #0f172a;
+        }
+
+        .badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 1.25rem 0 0.5rem;
+        }
+
+        .problem-body p {
+            margin-bottom: 0.65rem;
+        }
+
+        .problem-body ul {
+            margin: 0.5rem 0 1rem 1.5rem;
+        }
+
+        .problem-body li {
+            margin-bottom: 0.35rem;
+        }
+
+        code.inline {
+            font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+            background: var(--bg-io);
+            color: #c2410c;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .note-box {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 0.85rem 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+            color: #92400e;
+        }
+
+        .io-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 0.75rem;
+        }
+
+        @media (max-width: 720px) {
+            .io-grid {
+                grid-template-columns: 1fr;
+            }
+            .problem-card {
+                padding: 1.25rem;
+            }
+        }
+
+        .io-box {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--bg-io);
+        }
+
+        .io-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #e2e8f0;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        .io-box pre {
+            padding: 0.85rem;
+            font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+            font-size: 0.86rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            white-space: pre;
+            color: #0f172a;
+        }
+
+        .copy-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 0.55rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        details.solution {
+            margin-top: 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        details.solution summary {
+            padding: 0.85rem 1rem;
+            background: #f8fafc;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        details.solution summary:hover {
+            background: var(--primary-light);
+        }
+
+        .code-wrapper {
+            position: relative;
+            background: var(--bg-code);
+        }
+
+        .code-wrapper .copy-btn {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            background: #1e293b;
+            color: #e2e8f0;
+            border-color: #334155;
+        }
+
+        .code-wrapper .copy-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .code-wrapper pre {
+            padding: 1.25rem;
+            overflow-x: auto;
+            font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+            font-size: 0.86rem;
+            line-height: 1.55;
+            color: var(--text-code);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .problem-card {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+            .copy-btn, .toc {
+                display: none;
+            }
+            details.solution {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tổng Hợp Đề Bài Thực Hành Java OOP</h1>
+            <p>Đề bài, dữ liệu mẫu (Input/Output) và mã nguồn tham khảo chuẩn Hướng đối tượng</p>
+        </header>
+
+        <nav class="toc">
+            <h2>Mục lục bài tập</h2>
+            <ul>
+                <li><a href="#bai-1">Bài 1: Danh sách môn học (MONHOC.in)</a></li>
+                <li><a href="#bai-2">Bài 2: Danh sách thí sinh thi lập trình ICPC</a></li>
+            </ul>
+        </nav>
+
+        <!-- BÀI 1 -->
+        <article class="problem-card" id="bai-1">
+            <div class="problem-header">
+                <h2 class="problem-title">Bài 1: Danh sách môn học và hình thức thi</h2>
+                <span class="badge">File I/O • Set • Comparable</span>
+            </div>
+
+            <div class="problem-body">
+                <p>Viết chương trình liệt kê danh sách môn học và hình thức thi.</p>
+                <p>Thông tin về mỗi môn học gồm:</p>
+                <ul>
+                    <li><strong>Mã môn:</strong> xâu ký tự không có khoảng trống, không quá 15 ký tự.</li>
+                    <li><strong>Tên môn:</strong> xâu ký tự có thể có khoảng trống, không quá 100 ký tự.</li>
+                    <li><strong>Hình thức thi:</strong> xâu ký tự có thể có khoảng trống, không quá 100 ký tự.</li>
+                </ul>
+                <p>Hãy đọc thông tin môn học trong file văn bản <code class="inline">MONHOC.in</code> và in danh sách sắp xếp theo mã môn.</p>
+
+                <div class="section-title">Input – file văn bản <code class="inline">MONHOC.in</code></div>
+                <p>Mỗi môn ghi trên 3 dòng lần lượt là mã môn, tên môn, hình thức thi. Không biết trước số môn học nên cần đọc đến hết file.</p>
+                <div class="note-box">
+                    <strong>Chú ý:</strong> Mã môn học không được phép trùng nhau, nếu môn học nào đó bị lặp lại thì cần bỏ qua không đưa vào danh sách.
+                </div>
+
+                <div class="section-title">Output</div>
+                <p>Ghi ra danh sách đã sắp xếp theo mã môn, thứ tự từ điển.</p>
+
+                <div class="section-title">Ví dụ</div>
+                <div class="io-grid">
+                    <div class="io-box">
+                        <div class="io-header">
+                            <span>Input (MONHOC.in)</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <pre>MUL1320
+Nhap mon da phuong tien
+Bai tap lon + Van dap truc tuyen
+BAS1203
+Giai tich 1
+Thi viet + Van dap truc tuyen</pre>
+                    </div>
+                    <div class="io-box">
+                        <div class="io-header">
+                            <span>Output</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <pre>BAS1203 Giai tich 1 Thi viet + Van dap truc tuyen
+MUL1320 Nhap mon da phuong tien Bai tap lon + Van dap truc tuyen</pre>
+                    </div>
+                </div>
+
+                <details class="solution">
+                    <summary>Xem lời giải tham khảo (Java OOP)</summary>
+                    <div class="code-wrapper">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        <pre><code>import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Scanner;
+
+class MonHoc implements Comparable&lt;MonHoc&gt; {
+    private String ma;
+    private String ten;
+    private String hinhThuc;
+
+    public MonHoc(String ma, String ten, String hinhThuc) {
+        this.ma = ma;
+        this.ten = ten;
+        this.hinhThuc = hinhThuc;
+    }
+
+    @Override
+    public int compareTo(MonHoc khac) {
+        return this.ma.compareTo(khac.ma);
+    }
+
+    @Override
+    public String toString() {
+        return ma + " " + ten + " " + hinhThuc;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) throws FileNotFoundException {
+        Scanner sc = new Scanner(new File("MONHOC.in"));
+        ArrayList&lt;MonHoc&gt; dsMonHoc = new ArrayList&lt;&gt;();
+        HashSet&lt;String&gt; daXet = new HashSet&lt;&gt;();
+
+        while (sc.hasNextLine()) {
+            String ma = sc.nextLine().trim();
+            if (ma.isEmpty()) continue;
+
+            String ten = sc.nextLine().trim();
+            String hinhThuc = sc.nextLine().trim();
+
+            if (!daXet.contains(ma)) {
+                daXet.add(ma);
+                dsMonHoc.add(new MonHoc(ma, ten, hinhThuc));
+            }
+        }
+
+        Collections.sort(dsMonHoc);
+        for (MonHoc mh : dsMonHoc) {
+            System.out.println(mh);
+        }
+        sc.close();
+    }
+}</code></pre>
+                    </div>
+                </details>
+            </div>
+        </article>
+
+        <!-- BÀI 2 -->
+        <article class="problem-card" id="bai-2">
+            <div class="problem-header">
+                <h2 class="problem-title">Bài 2: Danh sách thí sinh thi lập trình ICPC</h2>
+                <span class="badge">Quan hệ lớp • HashMap • Comparable</span>
+            </div>
+
+            <div class="problem-body">
+                <p>Mỗi team thi lập trình ICPC có 3 sinh viên đến từ cùng một trường đại học.</p>
+                <p>Thông tin về một team gồm:</p>
+                <ul>
+                    <li><strong>Mã team:</strong> tự động tăng, tính từ <code class="inline">Team01</code>.</li>
+                    <li><strong>Tên team:</strong> không quá 50 ký tự.</li>
+                    <li><strong>Tên trường:</strong> không quá 150 ký tự.</li>
+                </ul>
+                <p>Thông tin mỗi thí sinh gồm:</p>
+                <ul>
+                    <li><strong>Mã thí sinh:</strong> tự động tăng, tính từ <code class="inline">C001</code>.</li>
+                    <li><strong>Họ và tên:</strong> không quá 50 ký tự.</li>
+                    <li><strong>Mã team</strong>.</li>
+                </ul>
+                <p>Hãy nhập và in ra danh sách thí sinh thi lập trình được sắp xếp theo họ tên (thứ tự từ điển).</p>
+
+                <div class="section-title">Input</div>
+                <p>Dòng đầu ghi số team. Mỗi team ghi trên 2 dòng gồm tên team và tên trường.</p>
+                <p>Tiếp theo là một dòng ghi số thí sinh. Mỗi thí sinh ghi trên 2 dòng gồm họ tên và mã team.</p>
+
+                <div class="section-title">Output</div>
+                <p>Ghi ra danh sách thí sinh đã sắp xếp theo họ tên (thứ tự từ điển), mỗi thí sinh trên một dòng gồm: mã thí sinh, họ tên, tên team và tên trường.</p>
+
+                <div class="section-title">Ví dụ</div>
+                <div class="io-grid">
+                    <div class="io-box">
+                        <div class="io-header">
+                            <span>Input</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <pre>2
+BAV_MIS
+Banking Academy of Vietnam
+FTU Knights1
+Foreign Trade University
+6
+Le Trung Toan
+Team01
+Nguyen Trinh Quoc Long
+Team01
+Giang Minh Tung
+Team01
+Nguyen Hang Giang
+Team02
+Nguyen Thanh Nhan
+Team02
+Nguyen Viet Duc
+Team02</pre>
+                    </div>
+                    <div class="io-box">
+                        <div class="io-header">
+                            <span>Output</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <pre>C003 Giang Minh Tung BAV_MIS Banking Academy of Vietnam
+C001 Le Trung Toan BAV_MIS Banking Academy of Vietnam
+C004 Nguyen Hang Giang FTU Knights1 Foreign Trade University
+C005 Nguyen Thanh Nhan FTU Knights1 Foreign Trade University
+C002 Nguyen Trinh Quoc Long BAV_MIS Banking Academy of Vietnam
+C006 Nguyen Viet Duc FTU Knights1 Foreign Trade University</pre>
+                    </div>
+                </div>
+
+                <details class="solution">
+                    <summary>Xem lời giải tham khảo (Java OOP)</summary>
+                    <div class="code-wrapper">
+                        <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+                        <pre><code>import java.util.*;
+
+class Team {
+    private String maTeam;
+    private String tenTeam;
+    private String tenTruong;
+
+    public Team(String maTeam, String tenTeam, String tenTruong) {
+        this.maTeam = maTeam;
+        this.tenTeam = tenTeam;
+        this.tenTruong = tenTruong;
+    }
+
+    public String getTenTeam() {
+        return tenTeam;
+    }
+
+    public String getTenTruong() {
+        return tenTruong;
+    }
+}
+
+class ThiSinh implements Comparable&lt;ThiSinh&gt; {
+    private String maTS;
+    private String hoTen;
+    private Team team;
+
+    public ThiSinh(String maTS, String hoTen, Team team) {
+        this.maTS = maTS;
+        this.hoTen = hoTen;
+        this.team = team;
+    }
+
+    @Override
+    public int compareTo(ThiSinh khac) {
+        return this.hoTen.compareTo(khac.hoTen);
+    }
+
+    @Override
+    public String toString() {
+        return maTS + " " + hoTen + " " + team.getTenTeam() + " " + team.getTenTruong();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = Integer.parseInt(sc.nextLine().trim());
+        HashMap&lt;String, Team&gt; mapTeam = new HashMap&lt;&gt;();
+        for (int i = 1; i &lt;= n; i++) {
+            String maTeam = String.format("Team%02d", i);
+            String tenTeam = sc.nextLine().trim();
+            String tenTruong = sc.nextLine().trim();
+            mapTeam.put(maTeam, new Team(maTeam, tenTeam, tenTruong));
+        }
+
+        int m = Integer.parseInt(sc.nextLine().trim());
+        ArrayList&lt;ThiSinh&gt; dsThiSinh = new ArrayList&lt;&gt;();
+        for (int i = 1; i &lt;= m; i++) {
+            String maTS = String.format("C%03d", i);
+            String hoTen = sc.nextLine().trim();
+            String maTeam = sc.nextLine().trim();
+            dsThiSinh.add(new ThiSinh(maTS, hoTen, mapTeam.get(maTeam)));
+        }
+
+        Collections.sort(dsThiSinh);
+        for (ThiSinh ts : dsThiSinh) {
+            System.out.println(ts);
+        }
+        sc.close();
+    }
+}</code></pre>
+                    </div>
+                </details>
+            </div>
+        </article>
+
+        <footer>
+            Tài liệu tổng hợp bài tập lập trình hướng đối tượng Java
+        </footer>
+    </div>
+
+    <script>
+        function copyText(btn) {
+            const text = btn.closest('.io-box').querySelector('pre').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = btn.innerText;
+                btn.innerText = 'Đã copy!';
+                setTimeout(() => btn.innerText = orig, 1500);
+            });
+        }
+
+        function copyCode(btn) {
+            const text = btn.closest('.code-wrapper').querySelector('code').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const orig = btn.innerText;
+                btn.innerText = 'Đã copy!';
+                setTimeout(() => btn.innerText = orig, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
