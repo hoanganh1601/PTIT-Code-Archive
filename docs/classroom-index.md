@@ -2,6 +2,22 @@
 
 Các cụm phản ánh nguồn gốc và tên thư mục. `chua_phan_nhom` giữ các bài chưa đủ căn cứ để xác định cùng buổi. Cột kiến thức liên quan chưa có nguồn mô tả thống nhất. File `.in` dùng để thử bài chỉ có trên máy tác giả; khi clone repository cần tự chuẩn bị dữ liệu theo đề.
 
+## Đề thực hành và lời giải
+
+Mở các file HTML trong trình duyệt để xem đề, ví dụ và lời giải. Các đường dẫn Java bên dưới trỏ đến thư mục chứa bài tương ứng.
+
+| Tài liệu | Nội dung | Mã Java |
+| --- | --- | --- |
+| [Đề 1.1](thuc-hanh/de1.1.html) | Bài 1–10 và 12 | [thuchanh1–10 và thuchanh12](../Basic/src/main/java/ptit/classroom/chua_phan_nhom/) |
+| [Đề 1.2](thuc-hanh/de1.2.html) | Danh sách môn học và hình thức thi, danh sách thí sinh thi lập trình ICPC | [thuchanh13](../Basic/src/main/java/ptit/classroom/chua_phan_nhom/thuchanh13/) và [thuchanh14](../Basic/src/main/java/ptit/classroom/chua_phan_nhom/thuchanh14/) |
+| [Đề 1.3](thuc-hanh/de1.3.html) | Bài 15 – Danh sách đồ án tốt nghiệp | [thuchanh15](../Basic/src/main/java/ptit/classroom/chua_phan_nhom/thuchanh15/) |
+| [Đề 2](thuc-hanh/de2.html) | Bài 1–15 | [thuc_hanh_02](../Basic/src/main/java/ptit/classroom/thuc_hanh_02/) |
+| [Đề 3](thuc-hanh/de3.html) | Bài 1–8, bài BFS về số nguyên thủy và bài 11–14 | [thuc_hanh_03](../Basic/src/main/java/ptit/classroom/thuc_hanh_03/) |
+
+Hai bài trong đề 1.2 được đánh số 1 và 2 trong file HTML. Bảng trên ghép chúng với mã Java theo nội dung. Bài BFS trong đề 3 tương ứng với [bai_09](../Basic/src/main/java/ptit/classroom/thuc_hanh_03/bai_09/).
+
+## Danh mục package
+
 | Cụm bài | Bài | Tên gốc | Căn cứ gom nhóm | Kiến thức liên quan | Package | Lớp chạy | Dữ liệu | Ghi chú |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | buoi_23_10 | bai_01 | test23_10_1 | Cùng định danh ngày 23_10 | Chưa xác minh | ptit.classroom.buoi_23_10.bai_01 | ptit.classroom.buoi_23_10.bai_01.Main | HD.in (chưa có), KH.in (chưa có), MH.in (chưa có) |  |
@@ -22,7 +38,7 @@ Các cụm phản ánh nguồn gốc và tên thư mục. `chua_phan_nhom` giữ
 | chua_phan_nhom | thuchanh12 | thuchanh12 | Chưa xác minh buổi/đợt chung | Chưa xác minh | ptit.classroom.chua_phan_nhom.thuchanh12 | ptit.classroom.chua_phan_nhom.thuchanh12.Main | ONLINE.in (chưa có) | Đã khôi phục mã; chưa chạy thử vì thiếu ONLINE.in |
 | chua_phan_nhom | thuchanh13 | thuchanh13 | Chưa xác minh buổi/đợt chung | Chưa xác minh | ptit.classroom.chua_phan_nhom.thuchanh13 | ptit.classroom.chua_phan_nhom.thuchanh13.Main | gốc/MONHOC.in |  |
 | chua_phan_nhom | thuchanh14 | thuchanh14 | Chưa xác minh buổi/đợt chung | Chưa xác minh | ptit.classroom.chua_phan_nhom.thuchanh14 | ptit.classroom.chua_phan_nhom.thuchanh14.Main | Không đọc file trực tiếp |  |
-| chua_phan_nhom | thuchanh15 | thuchanh15 | Chưa xác minh buổi/đợt chung | Chưa xác minh | ptit.classroom.chua_phan_nhom.thuchanh15 | Chưa có lớp chạy | Không đọc file trực tiếp | Bản nháp chưa hoàn chỉnh chỉ giữ cục bộ, không phát hành |
+| chua_phan_nhom | thuchanh15 | thuchanh15 | Đề 1.3, bài 15 | Sắp xếp, HashMap | ptit.classroom.chua_phan_nhom.thuchanh15 | ptit.classroom.chua_phan_nhom.thuchanh15.Main | DANHSACH.in, HUONGDAN.in | Danh sách đồ án tốt nghiệp |
 | chua_phan_nhom | thuchanh2 | thuchanh2 | Chưa xác minh buổi/đợt chung | Chưa xác minh | ptit.classroom.chua_phan_nhom.thuchanh2 | ptit.classroom.chua_phan_nhom.thuchanh2.Main | Không đọc file trực tiếp |  |
 | chua_phan_nhom | thuchanh3 | thuchanh3 | Chưa xác minh buổi/đợt chung | Chưa xác minh | ptit.classroom.chua_phan_nhom.thuchanh3 | ptit.classroom.chua_phan_nhom.thuchanh3.Main | gốc/DATA.in |  |
 | chua_phan_nhom | thuchanh4 | thuchanh4 | Chưa xác minh buổi/đợt chung | Chưa xác minh | ptit.classroom.chua_phan_nhom.thuchanh4 | ptit.classroom.chua_phan_nhom.thuchanh4.Main | Không đọc file trực tiếp |  |
@@ -58,6 +74,7 @@ Các cụm phản ánh nguồn gốc và tên thư mục. `chua_phan_nhom` giữ
 | thuc_hanh_02 | bai_12 | thuchanh2_12 | Cùng tiền tố thuchanh2_ và số thứ tự | Chưa xác minh | ptit.classroom.thuc_hanh_02.bai_12 | ptit.classroom.thuc_hanh_02.bai_12.Main | GIANGVIEN.in (chưa có), GIOCHUAN.in (chưa có), gốc/MONHOC.in |  |
 | thuc_hanh_02 | bai_13 | thuchanh2_13 | Cùng tiền tố thuchanh2_ và số thứ tự | Chưa xác minh | ptit.classroom.thuc_hanh_02.bai_13 | ptit.classroom.thuc_hanh_02.bai_13.Main | gốc/DATA.in |  |
 | thuc_hanh_02 | bai_14 | thuchanh2_14 | Cùng tiền tố thuchanh2_ và số thứ tự | Chưa xác minh | ptit.classroom.thuc_hanh_02.bai_14 | ptit.classroom.thuc_hanh_02.bai_14.Main | Không đọc file trực tiếp |  |
+| thuc_hanh_02 | bai_15 | Bài 15 | Đề 2, bài 15 | Đồ thị, BitSet | ptit.classroom.thuc_hanh_02.bai_15 | ptit.classroom.thuc_hanh_02.bai_15.Main | Không đọc file trực tiếp | Kiểm tra quan hệ lớp (is-a & has-a) |
 | thuc_hanh_03 | bai_01 | ex1 | Cùng source root src/thuchanh3/java | Chưa xác minh | ptit.classroom.thuc_hanh_03.bai_01 | ptit.classroom.thuc_hanh_03.bai_01.Main | gốc/DAYSO.in | Đã chạy thử: mã thoát 0 |
 | thuc_hanh_03 | bai_02 | ex2 | Cùng source root src/thuchanh3/java | Chưa xác minh | ptit.classroom.thuc_hanh_03.bai_02 | ptit.classroom.thuc_hanh_03.bai_02.Main | Không đọc file trực tiếp |  |
 | thuc_hanh_03 | bai_03 | ex3 | Cùng source root src/thuchanh3/java | Chưa xác minh | ptit.classroom.thuc_hanh_03.bai_03 | ptit.classroom.thuc_hanh_03.bai_03.Main | gốc/DAYSO.in |  |
@@ -68,7 +85,7 @@ Các cụm phản ánh nguồn gốc và tên thư mục. `chua_phan_nhom` giữ
 | thuc_hanh_03 | bai_07 | ex7 | Cùng source root src/thuchanh3/java | Chưa xác minh | ptit.classroom.thuc_hanh_03.bai_07 | ptit.classroom.thuc_hanh_03.bai_07.Main | Basic/DANHSACH.in / gốc/DANHSACH.in (khác nội dung) |  |
 | thuc_hanh_03 | bai_08 | ex8 | Cùng source root src/thuchanh3/java | Chưa xác minh | ptit.classroom.thuc_hanh_03.bai_08 | ptit.classroom.thuc_hanh_03.bai_08.Main | gốc/MONHOC.in |  |
 | thuc_hanh_03 | bai_09 | ex9 | Cùng source root src/thuchanh3/java | Chưa xác minh | ptit.classroom.thuc_hanh_03.bai_09 | ptit.classroom.thuc_hanh_03.bai_09.Main | Không đọc file trực tiếp |  |
-| thuc_hanh_03 | bai_11 | ex11 | Cùng source root src/thuchanh3/java | Chưa xác minh | ptit.classroom.thuc_hanh_03.bai_11 | Chưa có lớp chạy | Không đọc file trực tiếp | Bản nháp thiếu cách so sánh để sắp xếp; chỉ giữ cục bộ, không phát hành |
+| thuc_hanh_03 | bai_11 | ex11 | Đề 3, bài 11 | Comparable | ptit.classroom.thuc_hanh_03.bai_11 | ptit.classroom.thuc_hanh_03.bai_11.Main | Không đọc file trực tiếp | Quản lý tuyến xe buýt – Sắp xếp theo doanh thu |
 | thuc_hanh_03 | bai_12 | ex12 | Cùng source root src/thuchanh3/java | Chưa xác minh | ptit.classroom.thuc_hanh_03.bai_12 | ptit.classroom.thuc_hanh_03.bai_12.Main | Không đọc file trực tiếp |  |
 | thuc_hanh_03 | bai_13 | ex13 | Cùng source root src/thuchanh3/java | Chưa xác minh | ptit.classroom.thuc_hanh_03.bai_13 | ptit.classroom.thuc_hanh_03.bai_13.Main | CATHI.in (chưa có), LICHTHI.in (chưa có), MONTHI.in (chưa có) |  |
 | thuc_hanh_03 | bai_14 | ex14 | Cùng source root src/thuchanh3/java | Chưa xác minh | ptit.classroom.thuc_hanh_03.bai_14 | ptit.classroom.thuc_hanh_03.bai_14.Main | DETAI.in (chưa có), HOIDONG.in (chưa có), gốc/SINHVIEN.in |  |
