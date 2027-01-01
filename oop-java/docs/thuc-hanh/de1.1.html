@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tổng Hợp Đề Thực Hành OOP Java</title>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --text-secondary: #334155;
+            --muted: #64748b;
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --border: #e2e8f0;
+            --io-bg: #f8fafc;
+            --code-bg: #0f172a;
+            --code-text: #e2e8f0;
+            --accent: #0ea5e9;
+            --warn-bg: #fffbeb;
+            --warn-border: #f59e0b;
+            --warn-text: #92400e;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 2.25rem 1.5rem;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        header h1 {
+            margin: 0 0 0.5rem;
+            font-size: 1.9rem;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 0.98rem;
+        }
+
+        .container {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 1.75rem 1.25rem 3rem;
+        }
+
+        .toc {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.35rem 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .toc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .toc h2 {
+            margin: 0;
+            font-size: 1.15rem;
+            color: var(--text);
+        }
+
+        .toc-actions button {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            border-radius: 6px;
+            padding: 0.35rem 0.75rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 0.35rem;
+        }
+
+        .toc-actions button:hover {
+            background: #dbeafe;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 0.5rem 1rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .toc-grid a {
+            display: block;
+            padding: 0.35rem 0.5rem;
+            border-radius: 6px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.94rem;
+            font-weight: 500;
+            transition: background 0.15s;
+        }
+
+        .toc-grid a:hover {
+            background: var(--primary-light);
+        }
+
+        .problem-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        .problem-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.85rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .problem-header h3 {
+            margin: 0;
+            font-size: 1.32rem;
+            color: #0f172a;
+        }
+
+        .badges {
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            border: 1px solid #bfdbfe;
+        }
+
+        .badge.special {
+            background: #fef3c7;
+            color: #b45309;
+            border-color: #fde68a;
+        }
+
+        .section-title {
+            font-size: 0.96rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--primary);
+            margin: 1.15rem 0 0.45rem;
+        }
+
+        .problem-body p {
+            margin: 0.45rem 0;
+            color: var(--text-secondary);
+        }
+
+        .problem-body ul {
+            margin: 0.4rem 0 0.75rem;
+            padding-left: 1.35rem;
+            color: var(--text-secondary);
+        }
+
+        .problem-body li {
+            margin-bottom: 0.25rem;
+        }
+
+        code {
+            background: #f1f5f9;
+            color: #be123c;
+            padding: 0.12rem 0.38rem;
+            border-radius: 4px;
+            font-family: "Fira Code", Consolas, Monaco, "Courier New", monospace;
+            font-size: 0.88em;
+        }
+
+        .note-box {
+            background: var(--warn-bg);
+            border-left: 4px solid var(--warn-border);
+            color: var(--warn-text);
+            padding: 0.75rem 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 0.85rem 0;
+            font-size: 0.93rem;
+        }
+
+        .io-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.6rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            table-layout: fixed;
+        }
+
+        .io-table th {
+            background: #f1f5f9;
+            color: var(--text);
+            text-align: left;
+            padding: 0.6rem 0.9rem;
+            font-size: 0.88rem;
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+        }
+
+        .io-table th:last-child,
+        .io-table td:last-child {
+            border-right: none;
+        }
+
+        .io-table td {
+            vertical-align: top;
+            padding: 0.75rem 0.9rem;
+            background: var(--io-bg);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .io-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .io-table pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: "Fira Code", Consolas, Monaco, "Courier New", monospace;
+            font-size: 0.86rem;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        .fixed-main-box {
+            background: #1e293b;
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 0.95rem 1.1rem;
+            margin-top: 0.75rem;
+            overflow-x: auto;
+        }
+
+        .fixed-main-box pre {
+            margin: 0;
+            font-family: "Fira Code", Consolas, Monaco, "Courier New", monospace;
+            font-size: 0.86rem;
+            line-height: 1.5;
+        }
+
+        details.solution {
+            margin-top: 1.35rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+
+        details.solution summary {
+            padding: 0.75rem 1.1rem;
+            font-weight: 600;
+            font-size: 0.94rem;
+            color: var(--text);
+            cursor: pointer;
+            user-select: none;
+            background: #f1f5f9;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        details.solution summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.solution summary::after {
+            content: "Xem lời giải Java ▾";
+            font-size: 0.84rem;
+            color: var(--primary);
+        }
+
+        details.solution[open] summary::after {
+            content: "Ẩn lời giải Java ▴";
+        }
+
+        .code-wrapper {
+            position: relative;
+            background: var(--code-bg);
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.65rem;
+            right: 0.65rem;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 6px;
+            padding: 0.3rem 0.7rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.24);
+        }
+
+        .code-wrapper pre {
+            margin: 0;
+            padding: 1.25rem;
+            overflow-x: auto;
+            font-family: "Fira Code", Consolas, Monaco, "Courier New", monospace;
+            font-size: 0.86rem;
+            color: var(--code-text);
+            line-height: 1.52;
+        }
+
+        .code-wrapper code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+        .card-footer {
+            margin-top: 1rem;
+            text-align: right;
+        }
+
+        .back-top {
+            font-size: 0.84rem;
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .back-top:hover {
+            color: var(--primary);
+        }
+
+        @media (max-width: 680px) {
+            .io-table, .io-table tbody, .io-table tr, .io-table td, .io-table th {
+                display: block;
+                width: 100%;
+            }
+            .io-table th { border-right: none; }
+            .io-table td { border-right: none; }
+        }
+
+        @media print {
+            body { background: #ffffff; }
+            header { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .toc-actions, .copy-btn, .back-top { display: none; }
+            .problem-card { box-shadow: none; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<header id="top">
+    <h1>Tổng Hợp Đề Bài Thực Hành OOP Java</h1>
+    <p>Đầy đủ Đề bài, Input / Output, Ví dụ minh họa &amp; Code Java tham khảo (Bài 1 – Bài 10 &amp; Bài 12)</p>
+</header>
+
+<div class="container">
+    <nav class="toc">
+        <div class="toc-header">
+            <h2>Mục lục đề bài (11 bài)</h2>
+            <div class="toc-actions">
+                <button type="button" onclick="toggleAllSolutions(true)">Mở tất cả code</button>
+                <button type="button" onclick="toggleAllSolutions(false)">Đóng tất cả code</button>
+            </div>
+        </div>
+        <ul class="toc-grid">
+            <li><a href="#bai1">Bài 1: Tính tổng số kiểu long (DATA.in)</a></li>
+            <li><a href="#bai2">Bài 2: Điểm trung bình Olympic Tokyo 2020</a></li>
+            <li><a href="#bai3">Bài 3: Tách nhị phân file nhị phân (DATA.in)</a></li>
+            <li><a href="#bai4">Bài 4: Thống kê sản phẩm lỗi &amp; tốt</a></li>
+            <li><a href="#bai5">Bài 5: Tạo địa chỉ email PTIT (DANHSACH.in)</a></li>
+            <li><a href="#bai6">Bài 6: Lọc từ chứa chữ số (VANBAN.in)</a></li>
+            <li><a href="#bai7">Bài 7: Lớp WordSet — Hợp &amp; Giao (VANBAN.in)</a></li>
+            <li><a href="#bai8">Bài 8: Xếp hạng luyện tập (LUYENTAP.in)</a></li>
+            <li><a href="#bai9">Bài 9: Danh sách đồ án tốt nghiệp (DANHSACH.in)</a></li>
+            <li><a href="#bai10">Bài 10: Đếm lượt đăng nhập (Lớp User)</a></li>
+            <li><a href="#bai12">Bài 12: Thời gian online liên tục (ONLINE.in)</a></li>
+        </ul>
+    </nav>
+
+    <!-- BÀI 1 -->
+    <article class="problem-card" id="bai1">
+        <div class="problem-header">
+            <h3>Bài 1: Tính tổng các số nguyên vượt quá int trong giới hạn long</h3>
+            <div class="badges">
+                <span class="badge">File văn bản: DATA.in</span>
+            </div>
+        </div>
+        <div class="problem-body">
+            <p>Cho file dữ liệu dạng văn bản <code>DATA.in</code> có thể chứa cả số và ký tự. Không có số nguyên âm nào ở trong file.</p>
+            <p>Hãy lọc ra các số nguyên vượt quá kiểu dữ liệu <code>int</code> nhưng vẫn trong giới hạn kiểu <code>long</code> trong file và tính tổng các số đó.</p>
+            <div class="note-box">
+                <strong>Chú ý:</strong> File dữ liệu có rất nhiều dòng với rất nhiều số và ký tự xen kẽ nhau. Chỉ tính tổng các số thỏa mãn điều kiện là số kiểu <code>long</code> (vượt quá <code>int</code>).
+            </div>
+
+            <div class="section-title">Input</div>
+            <p>File văn bản <code>DATA.in</code> có không quá 1000 dòng.</p>
+
+            <div class="section-title">Output</div>
+            <p>Ghi ra giá trị tổng các số thoả mãn điều kiện.</p>
+
+            <div class="section-title">Ví dụ</div>
+            <table class="io-table">
+                <thead>
+                    <tr>
+                        <th>Input (DATA.in)</th>
+                        <th>Output</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><pre>12 3 4 5 6 7
+123243434354546
+Aaa 1 1 Bbb XXX yyy 5 5 dsfrgrt3
+...</pre></td>
+                        <td><pre>167697755342440</pre></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <details class="solution">
+            <summary>Bài 1 — Code Java chuẩn</summary>
+            <div class="code-wrapper">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>import java.io.File;
+import java.io.FileNotFoundException;
+import java.math.BigInteger;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        try {
+            Scanner sc = new Scanner(new File("DATA.in"));
+            BigInteger sum = BigInteger.ZERO;
+
+            while (sc.hasNext()) {
+                String num = sc.next();
+                try {
+                    long value = Long.parseLong(num);
+                    if (value &gt; Integer.MAX_VALUE) {
+                        sum = sum.add(BigInteger.valueOf(value));
+                    }
+                } catch (NumberFormatException e) {
+                    // Bỏ qua chuỗi không phải số hoặc vượt quá giới hạn long
+                }
+            }
+            sc.close();
+            System.out.println(sum);
+        } catch (FileNotFoundException e) {
+            System.out.println("Khong tim thay file DATA.in");
+        }
+    }
+}</code></pre>
+            </div>
+        </details>
+        <div class="card-footer"><a href="#top" class="back-top">↑ Lên đầu trang</a></div>
+    </article>
+
+    <!-- BÀI 2 -->
+    <article class="problem-card" id="bai2">
+        <div class="problem-header">
+            <h3>Bài 2: Tính điểm trung bình Olympic Tokyo 2020</h3>
+            <div class="badges">
+                <span class="badge">Nhập từ bàn phím</span>
+            </div>
+        </div>
+        <div class="problem-body">
+            <p>Sau khi xem Olympic Tokyo 2020, Nam nhận thấy ở một số nội dung thi có chấm điểm thì điểm được tính cho vận động viên sẽ bỏ đi điểm thấp nhất và cao nhất sau đó mới tính trung bình.</p>
+            <p>Nam mở rộng bài toán như sau: Có <code>N</code> giám khảo, mỗi giám khảo cho một giá trị điểm là một số thực trong đoạn từ <code>0</code> đến <code>10</code>. Hãy loại bỏ tất cả các giá trị điểm bằng điểm thấp nhất hoặc cao nhất, sau đó in ra điểm trung bình của các giá trị còn lại.</p>
+            <p>Dữ liệu vào của bài toán đảm bảo luôn có ít nhất 3 giá trị khác nhau trong các giá trị điểm ban đầu.</p>
+
+            <div class="section-title">Input (Nhập từ bàn phím)</div>
+            <ul>
+                <li>Dòng đầu ghi số <code>N</code> là số giám khảo (không quá 100).</li>
+                <li>Dòng thứ 2 ghi <code>N</code> giá trị điểm, là các số thực trong đoạn <code>[0, 10]</code> — đảm bảo luôn có ít nhất 3 giá trị khác nhau.</li>
+            </ul>
+
+            <div class="section-title">Output</div>
+            <p>Ghi ra giá trị điểm trung bình sau khi đã loại bỏ các giá trị nhỏ nhất và lớn nhất. Kết quả được ghi với đúng 2 số phần thập phân.</p>
+        </div>
+
+        <details class="solution">
+            <summary>Bài 2 — Code Java chuẩn</summary>
+            <div class="code-wrapper">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (sc.hasNextInt()) {
+            int n = sc.nextInt();
+            double[] scores = new double[n];
+            double maxScore = -1.0, minScore = 11.0;
+
+            for (int i = 0; i &lt; n; i++) {
+                scores[i] = sc.nextDouble();
+                if (scores[i] &gt; maxScore) maxScore = scores[i];
+                if (scores[i] &lt; minScore) minScore = scores[i];
+            }
+
+            double sum = 0;
+            int count = 0;
+            for (int i = 0; i &lt; n; i++) {
+                if (scores[i] != maxScore &amp;&amp; scores[i] != minScore) {
+                    sum += scores[i];
+                    count++;
+                }
+            }
+            System.out.printf("%.2f
+", sum / count);
+        }
+        sc.close();
+    }
+}</code></pre>
+            </div>
+        </details>
+        <div class="card-footer"><a href="#top" class="back-top">↑ Lên đầu trang</a></div>
+    </article>
+
+    <!-- BÀI 3 -->
+    <article class="problem-card" id="bai3">
+        <div class="problem-header">
+            <h3>Bài 3: Tách dãy nhị phân từ file đối tượng</h3>
+            <div class="badges">
+                <span class="badge">File nhị phân: DATA.in</span>
+            </div>
+        </div>
+        <div class="problem-body">
+            <p>Cho file nhị phân <code>DATA.in</code> trong đó ghi một <code>ArrayList&lt;String&gt;</code> theo kiểu <code>Object</code>, với không quá 1000 <code>String</code>, mỗi <code>String</code> là một dãy chữ số.</p>
+            <p>Với mỗi dãy chữ số trong danh sách, hãy tách ra các chữ số nhị phân (ký tự <code>'0'</code> hoặc <code>'1'</code>) để tạo nên các biểu diễn dãy nhị phân và tính giá trị thập phân tương ứng của dãy nhị phân đó.</p>
+            <p>Dữ liệu vào đảm bảo dãy nhị phân dài không quá 63 ký tự, tức là giá trị thập phân tương ứng cũng không vượt quá kiểu <code>long</code>.</p>
+
+            <div class="section-title">Input (File nhị phân DATA.in)</div>
+            <p>Gồm một <code>ArrayList&lt;String&gt;</code> với mỗi <code>String</code> là một dãy chữ số.</p>
+
+            <div class="section-title">Output</div>
+            <p>Ghi ra các giá trị nhị phân cho mỗi <code>String</code> trong danh sách và giá trị thập phân tương ứng.</p>
+        </div>
+
+        <details class="solution">
+            <summary>Bài 3 — Code Java chuẩn</summary>
+            <div class="code-wrapper">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>import java.io.FileInputStream;
+import java.io.ObjectInputStream;
+import java.util.ArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+        try {
+            ObjectInputStream ois = new ObjectInputStream(new FileInputStream("DATA.in"));
+            @SuppressWarnings("unchecked")
+            ArrayList&lt;String&gt; list = (ArrayList&lt;String&gt;) ois.readObject();
+            ois.close();
+
+            for (String s : list) {
+                StringBuilder binaryStr = new StringBuilder();
+                for (char c : s.toCharArray()) {
+                    if (c == '0' || c == '1') {
+                        binaryStr.append(c);
+                    }
+                }
+                if (binaryStr.length() &gt; 0) {
+                    String bin = binaryStr.toString();
+                    long decimal = Long.parseLong(bin, 2);
+                    System.out.println(bin + " " + decimal);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+            </div>
+        </details>
+        <div class="card-footer"><a href="#top" class="back-top">↑ Lên đầu trang</a></div>
+    </article>
+
+    <!-- BÀI 4 -->
+    <article class="problem-card" id="bai4">
+        <div class="problem-header">
+            <h3>Bài 4: Liệt kê sản phẩm lỗi và sản phẩm tốt từ file log</h3>
+            <div class="badges">
+                <span class="badge">Nhập từ bàn phím</span>
+            </div>
+        </div>
+        <div class="problem-body">
+            <p>Sau khi qua công đoạn đóng gói, các sản phẩm của công ty X sẽ được đưa qua máy phát hiện lỗi. Các sản phẩm lỗi sẽ được ghi nhận vào file log. Dựa trên file log của hệ thống, hãy liệt kê danh sách chi tiết các sản phẩm bị lỗi và các sản phẩm tốt.</p>
+
+            <div class="section-title">Input (Nhập từ bàn phím)</div>
+            <ul>
+                <li>Dòng đầu ghi 2 số <code>N</code>, <code>M</code> lần lượt là tổng số sản phẩm và số sản phẩm bị lỗi (<code>2 ≤ N ≤ 100000</code>; <code>1 ≤ M ≤ min(N, 1000)</code>).</li>
+                <li>Tiếp theo là <code>M</code> giá trị số, ghi rõ thứ tự các sản phẩm lỗi theo thứ tự tăng dần. Các giá trị này đảm bảo trong phạm vi từ <code>1</code> đến <code>N</code>.</li>
+            </ul>
+
+            <div class="section-title">Output (In ra màn hình)</div>
+            <p>Ghi 2 dòng:</p>
+            <ul>
+                <li>Dòng 1: Tiền tố <code>Errors: </code> theo sau là các sản phẩm đơn hoặc đoạn liên tiếp các sản phẩm bị lỗi theo thứ tự tăng dần.</li>
+                <li>Dòng 2: Tiền tố <code>Correct: </code> theo sau là các sản phẩm đơn hoặc đoạn liên tiếp các sản phẩm tốt theo thứ tự tăng dần.</li>
+            </ul>
+            <div class="note-box">
+                <strong>Chú ý:</strong> Sử dụng dấu gạch ngang (<code>-</code>) để biểu thị đoạn liên tiếp, các cụm cách nhau bằng <code>, </code> và cụm cuối cùng nối bằng <code> and </code>.
+            </div>
+
+            <div class="section-title">Ví dụ</div>
+            <table class="io-table">
+                <thead>
+                    <tr>
+                        <th>Input</th>
+                        <th>Output</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><pre>100 10
+2 3 5 10 11 12 25 26 88 89</pre></td>
+                        <td><pre>Errors: 2-3, 5, 10-12, 25-26 and 88-89
+Correct: 1, 4, 6-9, 13-24, 27-87 and 90-100</pre></td>
+                    </tr>
+                    <tr>
+                        <td><pre>40 18
+1 3 4 6 7 8 9 12 13 14 20 25 26 27 28 30 38 40</pre></td>
+                        <td><pre>Errors: 1, 3-4, 6-9, 12-14, 20, 25-28, 30, 38 and 40
+Correct: 2, 5, 10-11, 15-19, 21-24, 29, 31-37 and 39</pre></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <details class="solution">
+            <summary>Bài 4 — Code Java chuẩn</summary>
+            <div class="code-wrapper">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (sc.hasNextInt()) {
+            int n = sc.nextInt();
+            int m = sc.nextInt();
+            boolean[] isDefective = new boolean[n + 1];
+            List&lt;Integer&gt; defective = new ArrayList&lt;&gt;();
+            List&lt;Integer&gt; good = new ArrayList&lt;&gt;();
+
+            for (int i = 0; i &lt; m; i++) {
+                int errorPos = sc.nextInt();
+                isDefective[errorPos] = true;
+                defective.add(errorPos);
+            }
+            for (int i = 1; i &lt;= n; i++) {
+                if (!isDefective[i]) good.add(i);
+            }
+
+            System.out.println("Errors: " + formatSegments(defective));
+            System.out.println("Correct: " + formatSegments(good));
+        }
+        sc.close();
+    }
+
+    private static String formatSegments(List&lt;Integer&gt; list) {
+        if (list.isEmpty()) return "";
+        List&lt;String&gt; segments = new ArrayList&lt;&gt;();
+        int start = list.get(0), prev = start;
+
+        for (int i = 1; i &lt; list.size(); i++) {
+            int curr = list.get(i);
+            if (curr == prev + 1) {
+                prev = curr;
+            } else {
+                segments.add(start == prev ? String.valueOf(start) : start + "-" + prev);
+                start = prev = curr;
+            }
+        }
+        segments.add(start == prev ? String.valueOf(start) : start + "-" + prev);
+
+        if (segments.size() == 1) return segments.get(0);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i &lt; segments.size() - 1; i++) {
+            sb.append(segments.get(i));
+            if (i &lt; segments.size() - 2) sb.append(", ");
+        }
+        sb.append(" and ").append(segments.get(segments.size() - 1));
+        return sb.toString();
+    }
+}</code></pre>
+            </div>
+        </details>
+        <div class="card-footer"><a href="#top" class="back-top">↑ Lên đầu trang</a></div>
+    </article>
+
+    <!-- BÀI 5 -->
+    <article class="problem-card" id="bai5">
+        <div class="problem-header">
+            <h3>Bài 5: Tạo địa chỉ email cán bộ, giảng viên PTIT</h3>
+            <div class="badges">
+                <span class="badge">File văn bản: DANHSACH.in</span>
+            </div>
+        </div>
+        <div class="problem-body">
+            <p>Địa chỉ email của các cán bộ, giảng viên PTIT được tạo ra bằng cách viết đầy đủ tên và ghép với các chữ cái đầu của họ và tên đệm (viết thường), gắn đuôi <code>@ptit.edu.vn</code>. Nếu có nhiều người cùng email thì từ người thứ 2 sẽ thêm số thứ tự vào email đó.</p>
+            <p>Cho trước các xâu họ tên (có thể không chuẩn). Hãy tạo ra các địa chỉ email tương ứng. Chú ý, do lỗi nhập liệu có thể có người xuất hiện nhiều hơn một lần. Danh sách thực tế không có ai trùng tên (sau khi chuẩn hoá) nên nếu gặp lại thì bỏ qua và không cần tạo email cho cán bộ đó.</p>
+
+            <div class="section-title">Input (File văn bản DANHSACH.in)</div>
+            <ul>
+                <li>Mỗi dòng ghi một xâu họ tên (không quá 50 ký tự).</li>
+                <li>Không có số dòng nên cần đọc đến hết file.</li>
+            </ul>
+
+            <div class="section-title">Output</div>
+            <p>Ghi ra các email được tạo ra.</p>
+
+            <div class="section-title">Ví dụ</div>
+            <table class="io-table">
+                <thead>
+                    <tr>
+                        <th>Input (DANHSACH.in)</th>
+                        <th>Output</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><pre>   nGUYEn   quaNG   vInH
+   tRan  thi THU  huOnG
+   nGO  quoC  VINH
+ lE         tuAn   aNH
+NGO QUOC VINH
+Tran THI THU huong</pre></td>
+                        <td><pre>vinhnq@ptit.edu.vn
+huongttt@ptit.edu.vn
+vinhnq2@ptit.edu.vn
+anhlt@ptit.edu.vn</pre></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <details class="solution">
+            <summary>Bài 5 — Code Java chuẩn</summary>
+            <div class="code-wrapper">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        try {
+            Scanner sc = new Scanner(new File("DANHSACH.in"));
+            Map&lt;String, Integer&gt; mp = new HashMap&lt;&gt;();
+            Set&lt;String&gt; uniqueNames = new HashSet&lt;&gt;();
+
+            while (sc.hasNextLine()) {
+                String line = sc.nextLine().trim().toLowerCase();
+                if (line.isEmpty()) continue;
+
+                String[] res = line.split("\s+");
+                String normalizedName = String.join(" ", res);
+
+                if (uniqueNames.contains(normalizedName)) continue;
+                uniqueNames.add(normalizedName);
+
+                StringBuilder sb = new StringBuilder();
+                sb.append(res[res.length - 1]);
+                for (int i = 0; i &lt; res.length - 1; ++i) {
+                    sb.append(res[i].charAt(0));
+                }
+
+                String mailPrefix = sb.toString();
+                if (mp.containsKey(mailPrefix)) {
+                    int count = mp.get(mailPrefix) + 1;
+                    mp.put(mailPrefix, count);
+                    System.out.println(mailPrefix + count + "@ptit.edu.vn");
+                } else {
+                    mp.put(mailPrefix, 1);
+                    System.out.println(mailPrefix + "@ptit.edu.vn");
+                }
+            }
+            sc.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("Khong tim thay file DANHSACH.in");
+        }
+    }
+}</code></pre>
+            </div>
+        </details>
+        <div class="card-footer"><a href="#top" class="back-top">↑ Lên đầu trang</a></div>
+    </article>
+
+    <!-- BÀI 6 -->
+    <article class="problem-card" id="bai6">
+        <div class="problem-header">
+            <h3>Bài 6: Lọc từ chứa ký tự số và không chứa dấu câu</h3>
+            <div class="badges">
+                <span class="badge">File văn bản: VANBAN.in</span>
+            </div>
+        </div>
+        <div class="problem-body">
+            <p>Cho file văn bản <code>VANBAN.in</code> gồm không quá 1000 dòng, mỗi dòng không quá 200 ký tự. Một "từ" trong file văn bản được hiểu là một dãy ký tự liên tiếp không chứa khoảng trống hoặc dấu tab, dấu xuống dòng.</p>
+            <p>Hãy lọc ra các "từ" có chứa ký tự số và không chứa các dấu câu gồm: dấu chấm (<code>.</code>), dấu phẩy (<code>,</code>), dấu chấm than (<code>!</code>), dấu chấm hỏi (<code>?</code>), dấu hai chấm (<code>:</code>), dấu chấm phẩy (<code>;</code>). <em>(Chú ý chỉ xét các dấu câu liệt kê ở trên)</em>.</p>
+            <p>In danh sách các từ thoả mãn theo thứ tự từ điển.</p>
+
+            <div class="section-title">Input</div>
+            <p>File văn bản <code>VANBAN.in</code> gồm không quá 1000 dòng, mỗi dòng không quá 200 ký tự.</p>
+
+            <div class="section-title">Output</div>
+            <p>Ghi ra các từ thoả mãn, mỗi từ trên một dòng, theo thứ tự từ điển.</p>
+
+            <div class="section-title">Ví dụ</div>
+            <table class="io-table">
+                <thead>
+                    <tr>
+                        <th>Input (VANBAN.in)</th>
+                        <th>Output</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><pre>PTIT duy tri hoc phi nam 2019 va khong tang hoc phi
+trong nam 2020, 2021 va 2021 den 2022.
+PTIT da trich 6 ty dong ho tro moi sinh vien 500000d</pre></td>
+                        <td><pre>2019
+2021
+500000d
+6</pre></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <details class="solution">
+            <summary>Bài 6 — Code Java chuẩn (dùng hàm cắt chuỗi split)</summary>
+            <div class="code-wrapper">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+import java.util.Set;
+import java.util.TreeSet;
+
+public class Main {
+    public static void main(String[] args) {
+        try {
+            Scanner sc = new Scanner(new File("VANBAN.in"));
+            Set&lt;String&gt; validWords = new TreeSet&lt;&gt;();
+
+            while (sc.hasNextLine()) {
+                String line = sc.nextLine().trim();
+                if (line.isEmpty()) continue;
+
+                String[] words = line.split("\s+");
+                for (String word : words) {
+                    boolean hasDigit = word.matches(".*\d.*");
+                    boolean hasPunctuation = word.matches(".*[\.,!?:;].*");
+                    if (hasDigit &amp;&amp; !hasPunctuation) {
+                        validWords.add(word);
+                    }
+                }
+            }
+            sc.close();
+
+            for (String w : validWords) {
+                System.out.println(w);
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("Khong tim thay file VANBAN.in");
+        }
+    }
+}</code></pre>
+            </div>
+        </details>
+        <div class="card-footer"><a href="#top" class="back-top">↑ Lên đầu trang</a></div>
+    </article>
+
+    <!-- BÀI 7 -->
+    <article class="problem-card" id="bai7">
+        <div class="problem-header">
+            <h3>Bài 7: Xây dựng lớp WordSet (Hợp và Giao hai tập từ)</h3>
+            <div class="badges">
+                <span class="badge">File: VANBAN.in</span>
+                <span class="badge special">Bài điền hàm (main cố định)</span>
+            </div>
+        </div>
+        <div class="problem-body">
+            <p>Trong lập trình cơ bản, một từ được hiểu là một dãy ký tự liên tiếp không chứa khoảng trống, dấu tab hoặc dấu xuống dòng. Xây dựng lớp <code>WordSet</code> để quản lý tập hợp các từ khác nhau trong một xâu ký tự, sau khi đã chuyển hết về dạng chữ thường và sắp xếp theo thứ tự từ điển tăng dần.</p>
+            <p>Viết chương trình nhập hai dòng ký tự từ file <code>VANBAN.in</code> và hiển thị hợp và giao của hai tập từ tương ứng.</p>
+
+            <div class="section-title">Input (File VANBAN.in)</div>
+            <p>Chỉ có 2 dòng, mỗi dòng có độ dài không quá 1000 ký tự.</p>
+
+            <div class="section-title">Output</div>
+            <ul>
+                <li>Dòng 1 ghi hợp của 2 tập từ theo thứ tự từ điển.</li>
+                <li>Dòng 2 ghi giao của 2 tập từ theo thứ tự từ điển.</li>
+            </ul>
+
+            <div class="section-title">Ví dụ</div>
+            <table class="io-table">
+                <thead>
+                    <tr>
+                        <th>Input (VANBAN.in)</th>
+                        <th>Output</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><pre>Lap trinh huong doi tuong
+Ngon ngu lap trinh C++</pre></td>
+                        <td><pre>c++ doi huong lap ngon ngu trinh tuong
+lap trinh</pre></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="section-title">Hàm main cố định khi chấm</div>
+            <div class="fixed-main-box">
+<pre>public static void main(String[] args) throws FileNotFoundException {
+    Scanner in = new Scanner(new File("VANBAN.in"));
+    WordSet s1 = new WordSet(in.nextLine());
+    WordSet s2 = new WordSet(in.nextLine());
+    System.out.println(s1.union(s2));
+    System.out.println(s1.intersection(s2));
+}</pre>
+            </div>
+        </div>
+
+        <details class="solution">
+            <summary>Bài 7 — Code Java chuẩn</summary>
+            <div class="code-wrapper">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Arrays;
+import java.util.Scanner;
+import java.util.TreeSet;
+
+class WordSet {
+    private TreeSet&lt;String&gt; set;
+
+    public WordSet(String line) {
+        set = new TreeSet&lt;&gt;();
+        String[] words = line.trim().toLowerCase().split("\s+");
+        set.addAll(Arrays.asList(words));
+    }
+
+    private WordSet(TreeSet&lt;String&gt; set) {
+        this.set = set;
+    }
+
+    public WordSet union(WordSet other) {
+        TreeSet&lt;String&gt; resultSet = new TreeSet&lt;&gt;(this.set);
+        resultSet.addAll(other.set);
+        return new WordSet(resultSet);
+    }
+
+    public WordSet intersection(WordSet other) {
+        TreeSet&lt;String&gt; resultSet = new TreeSet&lt;&gt;(this.set);
+        resultSet.retainAll(other.set);
+        return new WordSet(resultSet);
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (String w : set) {
+            sb.append(w).append(" ");
+        }
+        return sb.toString().trim();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) throws FileNotFoundException {
+        Scanner in = new Scanner(new File("VANBAN.in"));
+        WordSet s1 = new WordSet(in.nextLine());
+        WordSet s2 = new WordSet(in.nextLine());
+        System.out.println(s1.union(s2));
+        System.out.println(s1.intersection(s2));
+    }
+}</code></pre>
+            </div>
+        </details>
+        <div class="card-footer"><a href="#top" class="back-top">↑ Lên đầu trang</a></div>
+    </article>
+
+    <!-- BÀI 8 -->
+    <article class="problem-card" id="bai8">
+        <div class="problem-header">
+            <h3>Bài 8: Xếp hạng luyện tập sinh viên</h3>
+            <div class="badges">
+                <span class="badge">File văn bản: LUYENTAP.in</span>
+            </div>
+        </div>
+        <div class="problem-body">
+            <p>Cho danh sách kết quả luyện tập của các sinh viên. Hãy sắp xếp danh sách sinh viên theo thứ tự ưu tiên: số bài làm đúng giảm dần; nếu bằng nhau thì theo tổng số lượt submit tăng dần; nếu vẫn bằng nhau thì theo họ tên tăng dần (thứ tự từ điển).</p>
+
+            <div class="section-title">Input (File văn bản LUYENTAP.in)</div>
+            <ul>
+                <li>Dòng đầu ghi số lượng sinh viên.</li>
+                <li>Thông tin về mỗi sinh viên được ghi trong 2 dòng:
+                    <ul>
+                        <li>Dòng thứ nhất là họ tên của sinh viên đã được chuẩn hóa (độ dài không quá 100).</li>
+                        <li>Dòng thứ hai ghi 2 số nguyên dương là số bài làm đúng và tổng số lượt submit.</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <div class="section-title">Output</div>
+            <p>In ra danh sách sinh viên đã được sắp xếp, mỗi sinh viên ghi trên một dòng gồm 3 thông tin (họ tên, số bài làm đúng, tổng số lượt submit).</p>
+
+            <div class="section-title">Ví dụ</div>
+            <table class="io-table">
+                <thead>
+                    <tr>
+                        <th>Input (LUYENTAP.in)</th>
+                        <th>Output</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><pre>2
+Nguyen Van Nam
+168 600
+Tran Thi Ngoc
+168 600</pre></td>
+                        <td><pre>Nguyen Van Nam 168 600
+Tran Thi Ngoc 168 600</pre></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <details class="solution">
+            <summary>Bài 8 — Code Java chuẩn</summary>
+            <div class="code-wrapper">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.*;
+
+class Student implements Comparable&lt;Student&gt; {
+    private String name;
+    private int correct;
+    private int submit;
+
+    public Student(String name, int correct, int submit) {
+        this.name = name;
+        this.correct = correct;
+        this.submit = submit;
+    }
+
+    @Override
+    public int compareTo(Student other) {
+        if (this.correct != other.correct) {
+            return Integer.compare(other.correct, this.correct);
+        }
+        if (this.submit != other.submit) {
+            return Integer.compare(this.submit, other.submit);
+        }
+        return this.name.compareTo(other.name);
+    }
+
+    @Override
+    public String toString() {
+        return name + " " + correct + " " + submit;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) throws FileNotFoundException {
+        Scanner sc = new Scanner(new File("LUYENTAP.in"));
+        int n = Integer.parseInt(sc.nextLine().trim());
+        List&lt;Student&gt; studentList = new ArrayList&lt;&gt;();
+
+        for (int i = 0; i &lt; n; ++i) {
+            String name = sc.nextLine();
+            int bai = sc.nextInt();
+            int submit = sc.nextInt();
+            if (sc.hasNextLine()) sc.nextLine();
+            studentList.add(new Student(name, bai, submit));
+        }
+
+        Collections.sort(studentList);
+        for (Student student : studentList) {
+            System.out.println(student);
+        }
+        sc.close();
+    }
+}</code></pre>
+            </div>
+        </details>
+        <div class="card-footer"><a href="#top" class="back-top">↑ Lên đầu trang</a></div>
+    </article>
+
+    <!-- BÀI 9 -->
+    <article class="problem-card" id="bai9">
+        <div class="problem-header">
+            <h3>Bài 9: Danh sách sinh viên đăng ký đồ án tốt nghiệp</h3>
+            <div class="badges">
+                <span class="badge">File: DANHSACH.in</span>
+            </div>
+        </div>
+        <div class="problem-body">
+            <p>Để chuẩn bị cho đăng ký đồ án tốt nghiệp, khoa CNTT thu thập thông tin các sinh viên qua Google Form. Thông tin có số điện thoại. Sau khi xuất file Excel thì số điện thoại bị mất số <code>0</code> ở đầu.</p>
+            <p>Hãy bổ sung số <code>0</code> vào số điện thoại, sau đó sắp xếp danh sách theo lớp (thứ tự từ điển). Nếu cùng lớp thì sắp xếp theo mã sinh viên (thứ tự từ điển).</p>
+
+            <div class="section-title">Input (File DANHSACH.in)</div>
+            <p>Không có số lượng sinh viên. Nhưng biết mỗi sinh viên ghi trên 5 dòng gồm:</p>
+            <ul>
+                <li>Mã sinh viên</li>
+                <li>Họ tên</li>
+                <li>Lớp</li>
+                <li>Email</li>
+                <li>Số điện thoại (thiếu chữ số <code>0</code> ở đầu)</li>
+            </ul>
+
+            <div class="section-title">Output</div>
+            <p>In ra danh sách đã sắp xếp, mỗi sinh viên ghi trên một dòng với lần lượt các thông tin: mã sinh viên, họ tên, lớp, email, số điện thoại cách nhau một khoảng trống.</p>
+
+            <div class="section-title">Ví dụ</div>
+            <table class="io-table">
+                <thead>
+                    <tr>
+                        <th>Input (DANHSACH.in)</th>
+                        <th>Output</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><pre>B21DCCN123
+Tran Van Toan
+D21CQCN01-B
+toantv@gmail.com
+987654321
+B21DCCN111
+Ly Van Binh
+D21CQCN01-B
+binhlv@gmail.com
+978652142
+B21DCAT661
+Hoang Tam Anh
+D21CQAT01-B
+anhht@gmail.com
+966554321</pre></td>
+                        <td><pre>B21DCAT661 Hoang Tam Anh D21CQAT01-B anhht@gmail.com 0966554321
+B21DCCN111 Ly Van Binh D21CQCN01-B binhlv@gmail.com 0978652142
+B21DCCN123 Tran Van Toan D21CQCN01-B toantv@gmail.com 0987654321</pre></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <details class="solution">
+            <summary>Bài 9 — Code Java chuẩn (an toàn với dòng trống)</summary>
+            <div class="code-wrapper">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.*;
+
+class Student implements Comparable&lt;Student&gt; {
+    private String id, name, className, email, phone;
+
+    public Student(String id, String name, String className, String email, String phone) {
+        this.id = id;
+        this.name = name;
+        this.className = className;
+        this.email = email;
+        this.phone = "0" + phone;
+    }
+
+    @Override
+    public int compareTo(Student other) {
+        int cmp = this.className.compareTo(other.className);
+        if (cmp != 0) return cmp;
+        return this.id.compareTo(other.id);
+    }
+
+    @Override
+    public String toString() {
+        return id + " " + name + " " + className + " " + email + " " + phone;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) throws FileNotFoundException {
+        Scanner sc = new Scanner(new File("DANHSACH.in"));
+        List&lt;String&gt; validLines = new ArrayList&lt;&gt;();
+        while (sc.hasNextLine()) {
+            String line = sc.nextLine().trim();
+            if (!line.isEmpty()) validLines.add(line);
+        }
+        sc.close();
+
+        List&lt;Student&gt; studentList = new ArrayList&lt;&gt;();
+        for (int i = 0; i + 4 &lt; validLines.size(); i += 5) {
+            studentList.add(new Student(
+                validLines.get(i),
+                validLines.get(i + 1),
+                validLines.get(i + 2),
+                validLines.get(i + 3),
+                validLines.get(i + 4)
+            ));
+        }
+
+        Collections.sort(studentList);
+        for (Student student : studentList) {
+            System.out.println(student);
+        }
+    }
+}</code></pre>
+            </div>
+        </details>
+        <div class="card-footer"><a href="#top" class="back-top">↑ Lên đầu trang</a></div>
+    </article>
+
+    <!-- BÀI 10 -->
+    <article class="problem-card" id="bai10">
+        <div class="problem-header">
+            <h3>Bài 10: Đếm số lần đăng nhập thành công (Lớp User)</h3>
+            <div class="badges">
+                <span class="badge">Nhập từ bàn phím</span>
+                <span class="badge special">Bắt buộc khai báo lớp User</span>
+            </div>
+        </div>
+        <div class="problem-body">
+            <p>Lớp <code>User</code> chỉ có 2 thuộc tính là <code>username</code> và <code>password</code>. Cho danh sách user, sau đó là thông tin một số các lần đăng nhập. Một lần đăng nhập được coi là thành công nếu <code>username</code> và <code>password</code> đều đúng. Hãy đếm xem mỗi người dùng trong danh sách đăng nhập thành công mấy lần.</p>
+            <div class="note-box">
+                <strong>Chú ý:</strong> Yêu cầu bắt buộc phải khai báo lớp <code>User</code> và viết hướng đối tượng. Nếu không cài đặt class thì không được tính điểm.
+            </div>
+
+            <div class="section-title">Input</div>
+            <ul>
+                <li>Dòng đầu ghi số <code>N</code> là số user (không quá 100).</li>
+                <li>Tiếp theo là <code>N</code> dòng, mỗi dòng ghi tên <code>username</code> và <code>password</code>, cách nhau 1 khoảng trống.</li>
+                <li>Tiếp theo là một dòng ghi số <code>M</code> là số lần đăng nhập (không quá 1000).</li>
+                <li>Tiếp theo là <code>M</code> dòng ghi thông tin của lần đăng nhập tương ứng.</li>
+            </ul>
+
+            <div class="section-title">Output</div>
+            <p>Ghi một dòng có <code>N</code> giá trị số, lần lượt là số lần đăng nhập thành công của từng user từ <code>1</code> đến <code>N</code>.</p>
+
+            <div class="section-title">Ví dụ</div>
+            <table class="io-table">
+                <thead>
+                    <tr>
+                        <th>Input</th>
+                        <th>Output</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><pre>4
+tendangnhap matkhau
+username password
+nguoidung m4tkh4un4yr4tb40m4t
+user2 password
+6
+tendangnhap matkhau
+username matkhau
+bfc34 contest
+username password
+tendangnhap matkhau
+user2 password</pre></td>
+                        <td><pre>2 1 0 1</pre></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <details class="solution">
+            <summary>Bài 10 — Code Java chuẩn</summary>
+            <div class="code-wrapper">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+class User {
+    private String username;
+    private String password;
+
+    public User(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+
+    public boolean checkLogin(String attemptUsername, String attemptPassword) {
+        return this.username.equals(attemptUsername) &amp;&amp; this.password.equals(attemptPassword);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) return;
+
+        int n = sc.nextInt();
+        List&lt;User&gt; userList = new ArrayList&lt;&gt;();
+        int[] loginCnt = new int[n];
+
+        for (int i = 0; i &lt; n; ++i) {
+            String username = sc.next();
+            String password = sc.next();
+            userList.add(new User(username, password));
+        }
+
+        int m = sc.nextInt();
+        for (int i = 0; i &lt; m; ++i) {
+            String tmpUsername = sc.next();
+            String tmpPassword = sc.next();
+            for (int j = 0; j &lt; n; ++j) {
+                if (userList.get(j).checkLogin(tmpUsername, tmpPassword)) {
+                    loginCnt[j]++;
+                    break;
+                }
+            }
+        }
+
+        for (int i = 0; i &lt; n; ++i) {
+            System.out.print(loginCnt[i] + " ");
+        }
+        System.out.println();
+        sc.close();
+    }
+}</code></pre>
+            </div>
+        </details>
+        <div class="card-footer"><a href="#top" class="back-top">↑ Lên đầu trang</a></div>
+    </article>
+
+    <!-- BÀI 12 -->
+    <article class="problem-card" id="bai12">
+        <div class="problem-header">
+            <h3>Bài 12: Thời gian online liên tục</h3>
+            <div class="badges">
+                <span class="badge">File văn bản: ONLINE.in</span>
+            </div>
+        </div>
+        <div class="problem-body">
+            <p>Thông tin về thời gian online dài nhất của cá nhân mỗi sinh viên được truy vấn từ CSDL sau đó mô tả với ba thông tin:</p>
+            <ul>
+                <li>Họ và tên sinh viên: xâu ký tự Tiếng Việt không dấu, độ dài không quá 50.</li>
+                <li>Thời gian bắt đầu: đúng định dạng <code>dd/mm/yyyy hh:mm:ss</code>.</li>
+                <li>Thời gian kết thúc: đúng định dạng <code>dd/mm/yyyy hh:mm:ss</code>.</li>
+            </ul>
+            <p>Hãy tính thời gian online của từng sinh viên và sắp xếp theo thứ tự thời gian giảm dần (từ lâu nhất đến ít nhất). Nếu bằng nhau thì sắp xếp theo họ tên (thứ tự từ điển).</p>
+
+            <div class="section-title">Input (File văn bản ONLINE.in)</div>
+            <ul>
+                <li>Dòng đầu ghi số sinh viên.</li>
+                <li>Mỗi sinh viên ghi trên ba dòng lần lượt là họ tên (đã chuẩn hóa), thời gian bắt đầu, thời gian kết thúc.</li>
+            </ul>
+
+            <div class="section-title">Output</div>
+            <p>Ghi ra danh sách sắp xếp theo thời gian online giảm dần. Mỗi dòng ghi họ tên và thời lượng online (tính theo phút).</p>
+
+            <div class="section-title">Ví dụ</div>
+            <table class="io-table">
+                <thead>
+                    <tr>
+                        <th>Input (ONLINE.in)</th>
+                        <th>Output</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><pre>3
+Do Viet Anh
+11/12/2021 16:35:00
+11/12/2021 17:35:00
+Le Tuan Anh
+11/12/2021 16:45:00
+11/12/2021 18:15:00
+Nguyen Tuan Anh
+11/12/2021 17:00:00
+11/12/2021 19:15:00</pre></td>
+                        <td><pre>Nguyen Tuan Anh 135
+Le Tuan Anh 90
+Do Viet Anh 60</pre></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <details class="solution">
+            <summary>Bài 12 — Code Java chuẩn</summary>
+            <div class="code-wrapper">
+                <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<pre><code>import java.io.File;
+import java.io.FileNotFoundException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.util.*;
+
+class Student implements Comparable&lt;Student&gt; {
+    private String name;
+    private long onlineMinutes;
+
+    public Student(String name, String startTimeStr, String endTimeStr) {
+        this.name = name;
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+        LocalDateTime start = LocalDateTime.parse(startTimeStr, formatter);
+        LocalDateTime end = LocalDateTime.parse(endTimeStr, formatter);
+        this.onlineMinutes = ChronoUnit.MINUTES.between(start, end);
+    }
+
+    @Override
+    public int compareTo(Student other) {
+        if (this.onlineMinutes != other.onlineMinutes) {
+            return Long.compare(other.onlineMinutes, this.onlineMinutes);
+        }
+        return this.name.compareTo(other.name);
+    }
+
+    @Override
+    public String toString() {
+        return name + " " + onlineMinutes;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) throws FileNotFoundException {
+        Scanner sc = new Scanner(new File("ONLINE.in"));
+        if (!sc.hasNextLine()) return;
+
+        int n = Integer.parseInt(sc.nextLine().trim());
+        List&lt;Student&gt; students = new ArrayList&lt;&gt;();
+
+        for (int i = 0; i &lt; n; i++) {
+            String name = sc.nextLine().trim();
+            String startTime = sc.nextLine().trim();
+            String endTime = sc.nextLine().trim();
+            students.add(new Student(name, startTime, endTime));
+        }
+
+        Collections.sort(students);
+        for (Student s : students) {
+            System.out.println(s);
+        }
+        sc.close();
+    }
+}</code></pre>
+            </div>
+        </details>
+        <div class="card-footer"><a href="#top" class="back-top">↑ Lên đầu trang</a></div>
+    </article>
+</div>
+
+<script>
+    function copyCode(btn) {
+        const code = btn.nextElementSibling.innerText;
+        navigator.clipboard.writeText(code).then(() => {
+            const oldText = btn.innerText;
+            btn.innerText = "Copied!";
+            setTimeout(() => btn.innerText = oldText, 1500);
+        });
+    }
+
+    function toggleAllSolutions(open) {
+        document.querySelectorAll('details.solution').forEach(el => {
+            el.open = open;
+        });
+    }
+</script>
+
+</body>
+</html>
