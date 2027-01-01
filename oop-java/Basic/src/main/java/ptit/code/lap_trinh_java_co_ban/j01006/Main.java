@@ -1,0 +1,28 @@
+package ptit.code.lap_trinh_java_co_ban.j01006;
+
+import java.util.Scanner;
+
+public class Main {
+
+    static long[] fibo = new long[93];
+
+    public static void init() {
+        fibo[0] = 0;
+        fibo[1] = 1;
+
+        for (int i = 2; i <= 92; ++i) {
+            fibo[i] = fibo[i - 1] + fibo[i - 2];
+        }
+    }
+
+    public static void main(String[] args) {
+        init();
+        Scanner sc = new Scanner(System.in);
+
+        int test = sc.nextInt();
+        while(test-- > 0) {
+            int id = sc.nextInt();
+            System.out.println(fibo[id]);
+        }
+    }
+}
