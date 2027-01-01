@@ -1,43 +1,41 @@
 package ptit.code.vao_ra_file.j07012;
 
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.util.*;
+import java.io.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.StringTokenizer;
 
 public class Main {
     public static void main(String[] args) throws IOException, ClassNotFoundException {
-        ObjectInputStream obj = new ObjectInputStream(new FileInputStream("DATA.in"));
-        // Read ArrayList<String> from binary file
-        @SuppressWarnings("unchecked")
-        ArrayList<String> list = (ArrayList<String>) obj.readObject();
-        obj.close();
+        ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream("DATA.in")));
+        ArrayList<String> arr = (ArrayList<String>) ois.readObject();
+        ois.close();
 
-        Map<String, Integer> mp = new HashMap<>();
-        String regex = "[\\s\\.,\\?!:;\\(\\)\\-/]+";
-        for(String tmp : list) {
-            tmp = tmp.toLowerCase();
-            String[] words = tmp.split(regex);
-            for(String word : words) {
-                if(!word.isEmpty()) {
-                    mp.put(word, mp.getOrDefault(word, 0) + 1);
+        String dau = " \t,.?!:;()-/";
+        HashMap<String, Integer> map = new HashMap<>();
+        for (String tmp : arr) {
+            String line = tmp.trim().toLowerCase();
+
+            StringTokenizer st = new StringTokenizer(line, dau);
+            while(st.hasMoreTokens()) {
+                String x = st.nextToken();
+                if(x.matches("[a-z0-9]+")) {
+                    map.put(x, map.getOrDefault(x, 0) + 1);
                 }
             }
         }
 
-        List<Map.Entry<String, Integer>> resList = new ArrayList<>(mp.entrySet());
-        Collections.sort(resList, new Comparator<Map.Entry<String, Integer>>() {
-            @Override
-            public int compare(Map.Entry<String, Integer> o1, Map.Entry<String, Integer> o2) {
-                if(!o1.getValue().equals(o2.getValue())) {
-                    return o2.getValue().compareTo(o1.getValue());
-                }
-                return o1.getKey().compareTo(o2.getKey());
-            }
+        ArrayList<String> tmp = new ArrayList<>(map.keySet());
+        Collections.sort(tmp, (a, b)->{
+            Integer fa = map.get(a);
+            Integer fb = map.get(b);
+            if(!fa.equals(fb)) return Integer.compare(fb, fa);
+            return a.compareTo(b);
         });
 
-        for(Map.Entry<String, Integer> entry : resList) {
-            System.out.println(entry.getKey() + " " + entry.getValue());
+        for (String x : tmp) {
+            System.out.println(x + " " + map.get(x));
         }
     }
 }
