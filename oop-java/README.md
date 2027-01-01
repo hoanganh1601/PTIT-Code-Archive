@@ -9,11 +9,11 @@ Kho mã phục vụ học tập và ôn luyện môn Lập trình hướng đố
 Dự án sử dụng **JDK 25** và **UTF-8** theo [cấu hình Maven](Basic/pom.xml). Sau khi cài JDK và Git, mở terminal để tải mã nguồn.
 
 ```shell
-git clone https://github.com/hoanganh1601/oop-java.git
-cd oop-java
+git clone https://github.com/hoanganh1601/PTIT-Code-Archive.git
+cd PTIT-Code-Archive/oop-java
 ```
 
-Từ thư mục gốc của kho, chạy bài [J04001 – Khai báo lớp Point](Basic/src/main/java/ptit/code/khai_bao_lop_va_doi_tuong/j04001/) trực tiếp bằng JDK. Bạn có thể thử ngay trong PowerShell, Bash hoặc Zsh mà chưa cần cài Maven.
+Các lệnh dưới đây đều chạy từ thư mục `PTIT-Code-Archive/oop-java`. Hãy thử bài [J04001 – Khai báo lớp Point](Basic/src/main/java/ptit/code/khai_bao_lop_va_doi_tuong/j04001/) trực tiếp bằng JDK. Bạn có thể thử ngay trong PowerShell, Bash hoặc Zsh mà chưa cần cài Maven.
 
 ```shell
 echo "1 0 0 3 4" | java Basic/src/main/java/ptit/code/khai_bao_lop_va_doi_tuong/j04001/Main.java
@@ -90,7 +90,7 @@ Kết quả là **`15`**, bằng `12 + 7 - 4`. Chương trình bỏ qua `PTIT` v
 
 ### Chạy riêng HELLOJAR
 
-[Mã nguồn HELLOJAR](Basic/src/main/java/ptit/code/lap_trinh_java_co_ban/hellojar/Main.java) sử dụng `view.InvoiceView` và các lớp thuộc `vn.edu.ptit`. Khi có thư viện của đề, thay `duong-dan/thu-vien.jar` bằng đường dẫn tới file JAR và chạy từ thư mục gốc bằng JDK 25.
+[Mã nguồn HELLOJAR](Basic/src/main/java/ptit/code/lap_trinh_java_co_ban/hellojar/Main.java) sử dụng `view.InvoiceView` và các lớp thuộc `vn.edu.ptit`. Khi có thư viện của đề, thay `duong-dan/thu-vien.jar` bằng đường dẫn tới file JAR và chạy từ thư mục `oop-java` bằng JDK 25.
 
 ```shell
 java -cp "duong-dan/thu-vien.jar" Basic/src/main/java/ptit/code/lap_trinh_java_co_ban/hellojar/Main.java
