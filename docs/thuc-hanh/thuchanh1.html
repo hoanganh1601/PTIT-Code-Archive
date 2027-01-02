@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thực hành 1 · Lập trình cơ bản | Python PTIT</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#182943;--muted:#546781;--line:#dbe3ef;--bg:#f5f7fb;--accent:#3457bd;--tint:#eaf0ff;--mono:Consolas,"Liberation Mono",monospace}
+.unit2{--accent:#006d64;--tint:#def5ef}.unit3{--accent:#7043ae;--tint:#f0eafa}
+body{margin:0;font:16px/1.64 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--accent)}
+button,input{font:inherit;color:inherit}button,summary,label,input[type=checkbox]{cursor:pointer}button{background:none;border:0;display:flex;align-items:center;gap:7px}
+:focus-visible{outline:3px solid #ea9726;outline-offset:2px}
+h1,h2,h3,p,figure,pre{margin:0}h1,h2,h3{line-height:1.24;text-wrap:balance}h1,h2{letter-spacing:-.028em}h1{font-size:clamp(28px,3.3vw,39px);margin:6px 0}h2{font-size:clamp(23px,2.2vw,29px);margin:12px 0 16px}h3{font-size:17px;margin:18px 0 5px}p+p{margin-top:9px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;z-index:5;top:0}
+.bar,.layout{width:min(1160px,93%);margin:auto}.bar,.brand,.tabs,.meta,.example,.panel>div,footer,.eyebrow{display:flex;align-items:center}
+.bar{height:68px;gap:28px}.brand{font-size:19px;font-weight:750;letter-spacing:-.5px;gap:10px}.brand span{background:var(--ink);color:white;font:700 17px var(--mono);padding:7px;border-radius:9px}
+.tabs{gap:6px;margin:auto}.tabs a,#print{font-size:14px;font-weight:600;border-radius:8px;color:var(--muted);padding:8px 15px}
+.tabs a[aria-current],.tabs a:hover,#print:hover{background:var(--tint);color:var(--accent)}#print{border:1px solid var(--line);padding:7px 14px}
+.layout{display:grid;grid-template-columns:274px minmax(0,1fr);gap:clamp(28px,4vw,62px);align-items:start;padding:34px 0}
+aside{position:sticky;top:96px;max-height:calc(100vh - 114px);overflow:auto;scrollbar-width:thin;padding:5px 6px 10px}
+summary{list-style:none;font-weight:600}summary::-webkit-details-marker{display:none}summary:before{content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 12px 2px 2px}details[open]>summary:before{transform:rotate(45deg);margin-bottom:4px}
+#index summary{font-size:17px}#status{float:right;color:var(--muted);font-size:13px;font-weight:500;margin-top:4px}
+progress{width:100%;height:5px;border:none;display:block;margin:12px 0 20px;accent-color:var(--accent);background:#e0e6ef;border-radius:6px;overflow:hidden}
+progress::-webkit-progress-bar{background:#e0e6ef}progress::-webkit-progress-value{background:var(--accent)}
+#find{width:100%;font-size:14px;padding:9px 12px;background:white;border:1px solid #ccd6e5;border-radius:9px;margin-bottom:13px}
+.toc a{display:flex;align-items:baseline;gap:10px;padding:10px;border-radius:8px;font-size:14px;line-height:1.4;font-weight:500;margin-bottom:2px;color:#354963}
+.toc b{font:13px var(--mono);width:20px;flex-shrink:0;color:var(--muted)}.toc a[aria-current],.toc a:hover{background:var(--tint);color:var(--accent)}.toc a[aria-current]{font-weight:700}.toc a[aria-current] b{color:inherit}.toc .done:after{content:"✓";color:#007558;margin-left:auto;font-weight:bold}
+[hidden]{display:none!important}
+.intro{padding:3px 0 23px}.intro p,.about{color:var(--muted)}.eyebrow,.meta strong{letter-spacing:.095em;text-transform:uppercase;font-size:12px;font-weight:750;color:var(--accent)}.eyebrow i{width:24px;height:2px;background:currentColor;margin:0 12px}
+.about{font-size:14px;margin-top:9px}.about summary{display:inline-block;font-weight:500}.about p{margin:9px 0;max-width:75ch}
+article{scroll-margin-top:88px;padding:clamp(20px,3vw,36px);border:1px solid var(--line);background:white;border-radius:17px;box-shadow:0 3px 6px #142e5605;margin-bottom:25px;overflow-wrap:anywhere}
+.meta{gap:12px;font-size:14px;color:var(--muted)}.meta span{border-left:1px solid var(--line);padding-left:12px}.meta label{margin-left:auto;display:flex;gap:7px;align-items:center;white-space:nowrap}.meta input{width:17px;height:17px;accent-color:var(--accent);margin:0}
+code{font: .94em var(--mono)}p code{background:#f0f4fa;padding:.07em .28em;border-radius:4px;color:#143459}
+figure{background:var(--bg);border-radius:12px;margin:18px 0;display:flex;align-items:center;gap:24px;padding:16px 24px;justify-content:center;color:var(--accent)}
+figure svg{flex-shrink:0;max-width:100%;font:600 12px "Segoe UI",sans-serif;text-anchor:middle}figcaption{max-width:25ch;color:var(--muted);font-size:14px}
+.example{margin:22px 0 10px;justify-content:space-between}.example h3{margin:0}small{font-size:13px;color:var(--muted)}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0;background:#f8fafd}
+.panel>div{justify-content:space-between;padding:7px 14px;background:#eef3f9;border-bottom:1px solid var(--line);font:600 13px "Segoe UI",sans-serif}
+.copy{padding:4px 0 4px 6px;color:var(--muted);font-weight:500}.copy:hover{color:var(--accent)}
+pre{padding:14px 16px;white-space:pre-wrap;overflow:auto;line-height:1.5;font-family:var(--mono);font-size:15.5px;tab-size:4}
+.why,.note{font-size:15px;color:#354963;margin:18px 0 0;padding:0 0 0 15px;border-left:3px solid var(--accent)}.why strong{color:var(--accent)}.note{border-color:#d77924}.note strong{color:#914909}
+.solution{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}.solution summary{color:var(--accent);font-size:15px}.solution summary span{float:right;font-weight:400;font-size:14px;color:var(--muted)}
+.solution .panel{margin-top:14px;background:#15233a;border:0;color:#e7f1ff}.solution .panel>div{background:#203251;color:#fff;border:0}.solution .copy{color:#d7e3f5}.solution pre{white-space:pre;max-height:65vh}
+.key{color:#d4b6ff}.com{color:#a6b8cd}.str{color:#9ee3cb}.num{color:#ffcd87}
+footer{justify-content:space-between;font-size:14px;color:var(--muted)}
+@media(max-width:940px){
+.layout{grid-template-columns:1fr;gap:15px;padding-top:18px}main,aside{min-width:0}aside{position:static;max-height:none;padding:0}#index{background:white;border:1px solid var(--line);padding:12px 16px;border-radius:10px}#index summary{font-size:16px}.toc{display:grid;grid-template-columns:1fr 1fr}.bar{gap:12px}.tabs a{padding:7px 10px}}
+@media(max-width:680px){
+.bar{height:58px;gap:6px}.brand{font-size:16px;gap:6px}.brand span{font-size:14px;padding:6px}.tabs a span,#print span{display:none}.tabs:before{content:"Buổi";font-size:13px;color:var(--muted)}.tabs a{padding:5px 9px}.tabs{gap:2px}#print{padding:6px}
+article{padding:18px 16px;border-radius:13px;scroll-margin-top:70px}.intro{padding:5px 3px 17px}.toc,.samples{grid-template-columns:1fr}figure{flex-direction:column;gap:10px;padding:12px}figcaption{max-width:100%;text-align:center}
+.meta{gap:8px;font-size:13px;flex-wrap:wrap}.meta span{padding-left:8px}.solution summary span{float:none;display:block;padding-left:24px}.panel pre{font-size:15px;padding:12px}body{font-size:15.5px}}
+@media print{
+@page{size:A4;margin:16mm}body{background:white;font-size:11pt;line-height:1.45;color:black}.bar,aside,.solution,.copy,.meta label,footer,.about{display:none!important}
+.layout{display:block;padding:0;width:auto}.intro{padding:0 0 12pt}article{border:0;border-radius:0;box-shadow:none;padding:0;margin:0;break-before:page}article:first-of-type{break-before:auto}
+h1{font-size:21pt}h2{font-size:18pt}h3{font-size:12pt}h2,h3,.example{break-after:avoid}figure,.why,.note{break-inside:avoid}figure{flex-direction:row}figure svg{height:140px}.samples{grid-template-columns:1fr 1fr}.panel{overflow:visible}.panel pre{font-size:10pt;line-height:1.22;overflow:visible;padding:8pt}.why,.note{font-size:10pt}}</style>
+</head>
+<body id="top" class="unit1">
+<header><div class="bar"><a class="brand" href="#top"><span aria-hidden="true">&gt;_</span> Python PTIT</a>
+<nav class="tabs" aria-label="Chọn buổi thực hành"><a href="thuchanh1.html" aria-label="Thực hành 1" aria-current="page"><span>Thực hành </span>1</a><a href="thuchanh2.html" aria-label="Thực hành 2"><span>Thực hành </span>2</a><a href="thuchanh3.html" aria-label="Thực hành 3"><span>Thực hành </span>3</a></nav>
+<button id="print" aria-label="In đề bài"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg><span>In đề</span></button></div></header>
+<div class="layout">
+<aside><details id="index" open><summary>Mục lục <span id="status"></span></summary>
+<progress value="0" max="10" aria-label="Tiến độ"></progress>
+<input type="search" id="find" placeholder="Tìm bài hoặc chủ đề…" aria-label="Tìm bài hoặc chủ đề">
+<nav class="toc" aria-label="Danh sách bài"><a href="#bai-1"><b>01</b><span>Vị trí trên đường tròn</span></a><a href="#bai-2"><b>02</b><span>Khoảng cách giữa hai thời điểm</span></a><a href="#bai-3"><b>03</b><span>Tìm số bị thiếu</span></a><a href="#bai-4"><b>04</b><span>Điểm huy chương bạc</span></a><a href="#bai-5"><b>05</b><span>Từ dài nhất</span></a><a href="#bai-6"><b>06</b><span>Góc quay của kim giờ</span></a><a href="#bai-7"><b>07</b><span>Từ xuất hiện ít nhất k lần</span></a><a href="#bai-8"><b>08</b><span>Thống kê từ chỉ gồm chữ cái</span></a><a href="#bai-9"><b>09</b><span>Ngôi sao có tâm duy nhất</span></a><a href="#bai-10"><b>10</b><span>Đếm chữ số trong một đoạn</span></a></nav><p hidden id="empty">Không có bài phù hợp.</p>
+</details></aside>
+<main>
+<div class="intro"><div class="eyebrow">Thực hành 01 <i></i> 10 bài</div><h1>Lập trình cơ bản</h1>
+<p>Số học, thời gian, xử lý văn bản và đồ thị.</p>
+<details class="about"><summary>Đề dựng lại từ mã Python và dữ liệu mẫu</summary>
+<p>Tên và nội dung bài được biên soạn lại từ thư mục <code>Thuchanh1</code>. Các giới hạn chưa có căn cứ được lược bỏ. Đây là tài liệu ôn tập, có thể khác đề gốc.</p>
+<p>Mẫu đã lưu gồm cả đầu vào và kết quả. Nếu chỉ có dữ liệu vào, kết quả được bổ sung bằng cách chạy mã. Ví dụ minh họa được soạn thêm khi thiếu mẫu. Mở cuối từng bài để xem mã Python.</p></details></div>
+<article id="bai-1" aria-labelledby="title-1">
+    <div class="meta"><strong>Bài 01</strong><span>Số học</span><label><input type="checkbox" value="1"> Đã làm</label></div>
+    <h2 id="title-1">Vị trí trên đường tròn</h2>
+    <div class="desc"><p>Một đường chạy hình tròn có chu vi m. Các mốc được đánh số từ <code>0</code> đến <code>m − 1</code> theo chiều kim đồng hồ, mỗi mốc cách mốc kế tiếp một đơn vị. Một người xuất phát từ mốc 0, chạy với vận tốc v trong thời gian t. Hãy xác định mốc dừng lại.</p></div>
+    <figure><svg aria-hidden="true" width="240" height="198" viewBox="0 0 240 198"><circle cx="120" cy="99" r="78" fill="none" stroke="#b7c5dc" stroke-width="2"/><path d="M120 21 A78 78 0 0 0 42 99" fill="none" stroke="currentColor" stroke-width="4"/><path d="m50 58 -1 11 10 -6" fill="currentColor"/><circle cx="120.0" cy="21.0" r="13" fill="currentColor" stroke="currentColor"/><text x="120.0" y="25.0" fill="white">0</text><circle cx="159.0" cy="31.450018504813784" r="13" fill="white" stroke="currentColor"/><text x="159.0" y="35.450018504813784" fill="#273857">1</text><circle cx="187.54998149518622" cy="59.99999999999999" r="13" fill="white" stroke="currentColor"/><text x="187.54998149518622" y="63.99999999999999" fill="#273857">2</text><circle cx="198.0" cy="99.0" r="13" fill="white" stroke="currentColor"/><text x="198.0" y="103.0" fill="#273857">3</text><circle cx="187.54998149518622" cy="138.0" r="13" fill="white" stroke="currentColor"/><text x="187.54998149518622" y="142.0" fill="#273857">4</text><circle cx="159.0" cy="166.54998149518622" r="13" fill="white" stroke="currentColor"/><text x="159.0" y="170.54998149518622" fill="#273857">5</text><circle cx="120.00000000000001" cy="177.0" r="13" fill="white" stroke="currentColor"/><text x="120.00000000000001" y="181.0" fill="#273857">6</text><circle cx="81.00000000000003" cy="166.54998149518622" r="13" fill="white" stroke="currentColor"/><text x="81.00000000000003" y="170.54998149518622" fill="#273857">7</text><circle cx="52.4500185048138" cy="138.00000000000003" r="13" fill="white" stroke="currentColor"/><text x="52.4500185048138" y="142.00000000000003" fill="#273857">8</text><circle cx="42.0" cy="99.00000000000001" r="13" fill="currentColor" stroke="currentColor"/><text x="42.0" y="103.00000000000001" fill="white">9</text><circle cx="52.450018504813784" cy="59.99999999999999" r="13" fill="white" stroke="currentColor"/><text x="52.450018504813784" y="63.99999999999999" fill="#273857">10</text><circle cx="80.99999999999997" cy="31.450018504813812" r="13" fill="white" stroke="currentColor"/><text x="80.99999999999997" y="35.45001850481381" fill="#273857">11</text><text x="120" y="95" fill="currentColor">m = 12</text><text x="120" y="114" fill="#43536c">Hướng A</text></svg><figcaption>Ba bước ngược chiều từ mốc 0 trong ví dụ.</figcaption></figure>
+    <h3>Dữ liệu vào</h3><p>Bốn dòng lần lượt chứa các số nguyên <code>m &gt; 0</code>, <code>v ≥ 0</code>, <code>t ≥ 0</code> và ký tự chỉ hướng d. Ký tự <code>C</code> là thuận chiều kim đồng hồ, <code>A</code> là ngược chiều.</p>
+    <h3>Kết quả</h3><p>In số hiệu mốc cuối cùng. Đi trọn một vòng thì trở về mốc xuất phát.</p>
+    <div class="example"><h3>Ví dụ</h3><small>Ví dụ minh họa</small></div>
+    <div class="samples"><section class="panel"><div><b>Input</b><button class="copy" aria-label="Sao chép input"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>12
+5
+3
+A</code></pre></section><section class="panel"><div><b>Output</b><button class="copy" aria-label="Sao chép output"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>9</code></pre></section></div>
+    <div class="why"><strong>Giải thích</strong><p>Người chạy đi 15 đơn vị, tức một vòng và thêm 3 đơn vị ngược chiều kim đồng hồ. Từ 0 lần lượt qua 11, 10 rồi đến 9.</p></div>
+    
+    <details class="solution"><summary>Xem mã Python <span>Ex-1.py</span></summary><section class="panel"><div><b>Python 3</b><button class="copy" aria-label="Sao chép python 3"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code><span class="key">if</span> __name__ == <span class="str">&#x27;__main__&#x27;</span>:
+    m = int(input())
+    v = int(input())
+    t = int(input())
+    d = input().strip()
+
+    dis = v * t
+    tmp = dis % m
+
+    res = <span class="num">0</span>
+
+    <span class="key">if</span> d == <span class="str">&#x27;C&#x27;</span>:
+        res = tmp
+    <span class="key">elif</span> d == <span class="str">&#x27;A&#x27;</span>:
+        res = (m - tmp) % m
+
+    print(res)</code></pre></section></details>
+    </article>
+<article id="bai-2" aria-labelledby="title-2">
+    <div class="meta"><strong>Bài 02</strong><span>Thời gian</span><label><input type="checkbox" value="2"> Đã làm</label></div>
+    <h2 id="title-2">Khoảng cách giữa hai thời điểm</h2>
+    <div class="desc"><p>Cho thời điểm bắt đầu và kết thúc trên đồng hồ 24 giờ. Tính số giây trôi qua. Nếu giờ kết thúc sớm hơn giờ bắt đầu thì lần kết thúc thuộc ngày hôm sau.</p></div>
+    
+    <h3>Dữ liệu vào</h3><p>Nhập hai bộ ba số nguyên <code>h m s</code> theo thứ tự bắt đầu rồi kết thúc. Giờ từ 0 đến 23, phút và giây từ 0 đến 59. Các số phân cách bằng khoảng trắng hoặc xuống dòng.</p>
+    <h3>Kết quả</h3><p>In một số nguyên từ 0 đến 86 399. Hai thời điểm trùng nhau cho kết quả 0.</p>
+    <div class="example"><h3>Ví dụ</h3><small>Ví dụ minh họa</small></div>
+    <div class="samples"><section class="panel"><div><b>Input</b><button class="copy" aria-label="Sao chép input"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>23 59 50
+0 0 5</code></pre></section><section class="panel"><div><b>Output</b><button class="copy" aria-label="Sao chép output"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>15</code></pre></section></div>
+    <div class="why"><strong>Giải thích</strong><p>Từ 23 giờ 59 phút 50 giây đến nửa đêm là 10 giây. Cộng thêm 5 giây của ngày mới được 15 giây.</p></div>
+    
+    <details class="solution"><summary>Xem mã Python <span>Ex-2.py</span></summary><section class="panel"><div><b>Python 3</b><button class="copy" aria-label="Sao chép python 3"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code><span class="key">import</span> sys
+
+<span class="key">if</span> __name__ == <span class="str">&#x27;__main__&#x27;</span>:
+    data = list(map(int, sys.stdin.read().split()))
+
+    start = data[<span class="num">0</span>] * <span class="num">3600</span> + data[<span class="num">1</span>] * <span class="num">60</span> + data[<span class="num">2</span>]
+    end = data[<span class="num">3</span>] * <span class="num">3600</span> + data[<span class="num">4</span>] * <span class="num">60</span> + data[<span class="num">5</span>]
+
+    print((end - start) % <span class="num">86400</span>)</code></pre></section></details>
+    </article>
+<article id="bai-3" aria-labelledby="title-3">
+    <div class="meta"><strong>Bài 03</strong><span>Dãy số</span><label><input type="checkbox" value="3"> Đã làm</label></div>
+    <h2 id="title-3">Tìm số bị thiếu</h2>
+    <div class="desc"><p>Viết các số từ 1 đến n, xóa đúng một số rồi đảo thứ tự các số còn lại. Hãy tìm số đã bị xóa trong từng bộ dữ liệu.</p></div>
+    
+    <h3>Dữ liệu vào</h3><p>Đọc đến hết dữ liệu (EOF). Mỗi bộ bắt đầu bằng số nguyên dương <code>n</code>, tiếp theo là <code>n − 1</code> số nguyên phân biệt trong đoạn từ 1 đến n. Các số có thể nằm trên nhiều dòng. Không có dòng đếm số bộ.</p>
+    <h3>Kết quả</h3><p>Mỗi bộ in số còn thiếu trên một dòng.</p>
+    <div class="example"><h3>Ví dụ</h3><small>Mẫu đã lưu</small></div>
+    <div class="samples"><section class="panel"><div><b>Input</b><button class="copy" aria-label="Sao chép input"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>6
+4
+6
+1
+3
+2</code></pre></section><section class="panel"><div><b>Output</b><button class="copy" aria-label="Sao chép output"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>5</code></pre></section></div>
+    <div class="why"><strong>Giải thích</strong><p>Trong các số từ 1 đến 6, chỉ có 5 không xuất hiện.</p></div>
+    
+    <details class="solution"><summary>Xem mã Python <span>Ex-3.py</span></summary><section class="panel"><div><b>Python 3</b><button class="copy" aria-label="Sao chép python 3"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code><span class="key">import</span> sys
+
+<span class="key">if</span> __name__ == <span class="str">&#x27;__main__&#x27;</span>:
+    <span class="key">def</span> get_numbers():
+        <span class="key">for</span> line <span class="key">in</span> sys.stdin:
+            <span class="key">for</span> word <span class="key">in</span> line.split():
+                <span class="key">yield</span> int(word)
+
+    numbers = get_numbers()
+
+    <span class="key">while</span> <span class="key">True</span>:
+        <span class="key">try</span>:
+            n = next(numbers)
+        <span class="key">except</span> StopIteration:
+            <span class="key">break</span>
+        res = n * (n + <span class="num">1</span>) // <span class="num">2</span>
+        total = <span class="num">0</span>
+
+        <span class="key">for</span> _ <span class="key">in</span> range(n - <span class="num">1</span>):
+            total += next(numbers)
+
+        print(res - total)
+
+
+<span class="com"># import sys</span>
+
+<span class="com"># if __name__ == &quot;__main__&quot;:</span>
+<span class="com">#     data = sys.stdin.read().split()</span>
+<span class="com">#     if not data:</span>
+<span class="com">#         raise</span>
+
+<span class="com">#     n = int(data[0])</span>
+<span class="com">#     res = n * (n + 1) // 2</span>
+<span class="com">#     total = sum(map(int, data[1:]))</span>
+<span class="com">#     print(res - total)</span></code></pre></section></details>
+    </article>
+<article id="bai-4" aria-labelledby="title-4">
+    <div class="meta"><strong>Bài 04</strong><span>Xếp hạng</span><label><input type="checkbox" value="4"> Đã làm</label></div>
+    <h2 id="title-4">Điểm huy chương bạc</h2>
+    <div class="desc"><p>Có n vận động viên, mỗi người có một số điểm. Khi xếp điểm từ cao xuống thấp, người ở vị trí thứ hai nhận huy chương bạc. Mỗi người chiếm một vị trí, kể cả khi bằng điểm nhau.</p></div>
+    
+    <h3>Dữ liệu vào</h3><p>Nhập <code>n ≥ 2</code>, sau đó là n điểm nguyên không âm. Các số có thể nằm trên cùng một dòng hoặc nhiều dòng.</p>
+    <h3>Kết quả</h3><p>In đúng mẫu <code>Silver = x</code>, trong đó x là điểm của người đứng thứ hai.</p>
+    <div class="example"><h3>Ví dụ</h3><small>Dữ liệu vào đã lưu</small></div>
+    <div class="samples"><section class="panel"><div><b>Input</b><button class="copy" aria-label="Sao chép input"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>6
+7
+9
+6
+10
+15
+12</code></pre></section><section class="panel"><div><b>Output</b><button class="copy" aria-label="Sao chép output"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>Silver = 12</code></pre></section></div>
+    <div class="why"><strong>Giải thích</strong><p>Hai điểm cao nhất là 15 và 12. Nếu có hai người cùng đạt 15 thì điểm huy chương bạc cũng là 15.</p></div>
+    
+    <details class="solution"><summary>Xem mã Python <span>Ex-4.py</span></summary><section class="panel"><div><b>Python 3</b><button class="copy" aria-label="Sao chép python 3"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code><span class="key">import</span> sys
+
+
+<span class="key">if</span> __name__ == <span class="str">&#x27;__main__&#x27;</span>:
+    <span class="com"># data = list(map(int, sys.stdin.read().split()))</span>
+    line = sys.stdin.readline()
+    <span class="key">while</span> line <span class="key">and</span> <span class="key">not</span> line.strip():
+        line = sys.stdin.readline()
+
+    parts = line.split()
+    n = int(parts[<span class="num">0</span>])
+
+    max1 = -<span class="num">1</span>
+    max2 = -<span class="num">1</span>
+
+    <span class="key">def</span> update(val):
+        <span class="key">global</span> max1, max2
+        <span class="key">if</span> max1 &lt; val:
+            max2 = max1
+            max1 = val
+        <span class="key">elif</span> max2 &lt; val:
+            max2 = val
+
+    <span class="key">for</span> token <span class="key">in</span> parts[<span class="num">1</span>:]:
+        update(int(token))
+
+    <span class="key">for</span> line <span class="key">in</span> sys.stdin:
+        <span class="key">for</span> token <span class="key">in</span> line.split():
+            update(int(token))
+
+
+    print(f&quot;Silver = {max2}&quot;)</code></pre></section></details>
+    </article>
+<article id="bai-5" aria-labelledby="title-5">
+    <div class="meta"><strong>Bài 05</strong><span>Xâu ký tự</span><label><input type="checkbox" value="5"> Đã làm</label></div>
+    <h2 id="title-5">Từ dài nhất</h2>
+    <div class="desc"><p>Cho một văn bản gồm ít nhất một từ. Mỗi từ là một dãy ký tự liên tiếp không chứa khoảng trắng. Hãy tìm từ dài nhất. Nếu nhiều từ có cùng độ dài lớn nhất, lấy từ xuất hiện đầu tiên.</p></div>
+    
+    <h3>Dữ liệu vào</h3><p>Đọc toàn bộ văn bản đến hết dữ liệu (EOF). Dấu câu gắn liền với từ được tính vào độ dài.</p>
+    <h3>Kết quả</h3><p>In nguyên dạng từ được chọn và số ký tự của từ, cách nhau một dấu cách.</p>
+    <div class="example"><h3>Ví dụ</h3><small>Ví dụ minh họa</small></div>
+    <div class="samples"><section class="panel"><div><b>Input</b><button class="copy" aria-label="Sao chép input"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>Hoc Python
+va Coding</code></pre></section><section class="panel"><div><b>Output</b><button class="copy" aria-label="Sao chép output"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>Python 6</code></pre></section></div>
+    <div class="why"><strong>Giải thích</strong><p>Python và Coding đều có 6 ký tự. Python xuất hiện trước nên được chọn.</p></div>
+    
+    <details class="solution"><summary>Xem mã Python <span>Ex-5.py</span></summary><section class="panel"><div><b>Python 3</b><button class="copy" aria-label="Sao chép python 3"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code><span class="key">import</span> sys
+
+<span class="key">if</span> __name__ == <span class="str">&quot;__main__&quot;</span>:
+    data = sys.stdin.read().split()
+    longest_word = max(data, key = len)
+
+    print(f&quot;{longest_word} {len(longest_word)}&quot;)</code></pre></section></details>
+    </article>
+<article id="bai-6" aria-labelledby="title-6">
+    <div class="meta"><strong>Bài 06</strong><span>Thời gian</span><label><input type="checkbox" value="6"> Đã làm</label></div>
+    <h2 id="title-6">Góc quay của kim giờ</h2>
+    <div class="desc"><p>Kim giờ chuyển động đều và quay trọn 360° sau 12 giờ. Từ lúc kim ở vị trí 12 giờ, đã trôi qua h giờ, m phút và s giây. Hãy tính tổng góc kim giờ đã quay, tính cả phần đóng góp của phút và giây.</p></div>
+    
+    <h3>Dữ liệu vào</h3><p>Nhập ba số nguyên <code>h m s</code> biểu diễn thời gian đã trôi qua. Phút và giây nằm trong khoảng từ 0 đến 59.</p>
+    <h3>Kết quả</h3><p>In tiền tố <code>Angle: </code> rồi đến góc tính bằng độ ở dạng số thực. Giữ nguyên tổng góc kể cả khi đã quay đủ vòng.</p>
+    <div class="example"><h3>Ví dụ</h3><small>Ví dụ minh họa</small></div>
+    <div class="samples"><section class="panel"><div><b>Input</b><button class="copy" aria-label="Sao chép input"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>3 15 00</code></pre></section><section class="panel"><div><b>Output</b><button class="copy" aria-label="Sao chép output"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>Angle: 97.5</code></pre></section></div>
+    <div class="why"><strong>Giải thích</strong><p>Ba giờ ứng với 90°. Trong 15 phút tiếp theo kim đi thêm 7,5°, tổng cộng 97,5°.</p></div>
+    
+    <details class="solution"><summary>Xem mã Python <span>Ex-6.py</span></summary><section class="panel"><div><b>Python 3</b><button class="copy" aria-label="Sao chép python 3"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code><span class="key">import</span> sys
+
+<span class="key">if</span> __name__ == <span class="str">&#x27;__main__&#x27;</span>:
+    data = list(map(int, sys.stdin.read().split()))
+    h, m, s = map(int, data[<span class="num">0</span>:<span class="num">3</span>])
+
+    angle = ((h * <span class="num">3600</span> + m * <span class="num">60</span> + s) * <span class="num">360</span>) / (<span class="num">12</span> * <span class="num">3600</span>)
+    print(f&quot;Angle: {angle}&quot;)
+
+    <span class="com"># h, m, s = map(int, input().split())</span>
+
+    <span class="com"># angle = (h % 12 + m / 60 + s / 3600) * 30</span>
+    <span class="com"># print(angle)</span>
+
+    <span class="com"># h,m,s: 3 15 00</span>
+    <span class="com"># Angle: 97.5</span></code></pre></section></details>
+    </article>
+<article id="bai-7" aria-labelledby="title-7">
+    <div class="meta"><strong>Bài 07</strong><span>Thống kê</span><label><input type="checkbox" value="7"> Đã làm</label></div>
+    <h2 id="title-7">Từ xuất hiện ít nhất k lần</h2>
+    <div class="desc"><p>Thống kê các từ có ít nhất k lần xuất hiện trong văn bản, không phân biệt chữ hoa và chữ thường. Tách từ tại khoảng trắng và các dấu <code>. , ? ! : ; ( ) - / \</code>. Giữ lại chữ số, kể cả khi cả từ là một số.</p></div>
+    
+    <h3>Dữ liệu vào</h3><p>Dòng đầu chứa hai số nguyên dương <code>n k</code>. Tiếp theo là n dòng văn bản.</p>
+    <h3>Kết quả</h3><p>Mỗi dòng in một từ viết thường và số lần xuất hiện, cách nhau một dấu cách. Xếp theo tần suất giảm dần, nếu bằng nhau thì theo thứ tự từ điển tăng dần. Nếu không có từ đạt ngưỡng, không in dòng nào.</p>
+    <div class="example"><h3>Ví dụ</h3><small>Mẫu đã lưu</small></div>
+    <div class="samples"><section class="panel"><div><b>Input</b><button class="copy" aria-label="Sao chép input"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>3 2
+PTIT duy tri hoc phi on dinh nam 2019 va khong tang trong nam 2020-2021 va 2021-2022!
+Khi dich benh xuat hien PTIT trich hon 6 ty dong ho tro sinh vien PTIT
+voi muc ho tro 500000 dong/sinh vien PTIT.</code></pre></section><section class="panel"><div><b>Output</b><button class="copy" aria-label="Sao chép output"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>ptit 4
+2021 2
+dong 2
+ho 2
+nam 2
+sinh 2
+tro 2
+va 2
+vien 2</code></pre></section></div>
+    <div class="why"><strong>Giải thích</strong><p>PTIT xuất hiện 4 lần. Dấu gạch nối tách hai khoảng năm nên 2021 được đếm 2 lần, vừa đủ ngưỡng.</p></div>
+    
+    <details class="solution"><summary>Xem mã Python <span>Ex-7.py</span></summary><section class="panel"><div><b>Python 3</b><button class="copy" aria-label="Sao chép python 3"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code><span class="com"># import sys</span>
+<span class="key">import</span> re
+<span class="key">from</span> collections <span class="key">import</span> Counter
+
+<span class="key">if</span> __name__ == <span class="str">&#x27;__main__&#x27;</span>:
+    <span class="com"># data = sys.stdin.read()</span>
+
+    <span class="com"># lines = data.strip().split(&#x27;\n&#x27;)</span>
+
+    <span class="com"># firstLine = list(map(int, lines[0].split()))</span>
+    <span class="com"># k = firstLine[1]</span>
+
+    n, k = map(int, input().split())
+    lines = []
+    <span class="key">for</span> _ <span class="key">in</span> range(n):
+        lines.append(input())
+    body = <span class="str">&quot; &quot;</span>.join(lines).lower()
+
+    body = re.sub(<span class="str">r&#x27;[.,?!:;()\-/\\]&#x27;</span>, <span class="str">&quot; &quot;</span>, body)
+    <span class="com"># body = re.sub(r&#x27;\d+&#x27;, &#x27;&#x27;, body)</span>
+
+    words = body.split()
+    wordCount = Counter(words)
+
+    validWords = [(word, cnt) <span class="key">for</span> word, cnt <span class="key">in</span> wordCount.items() <span class="key">if</span> cnt &gt;= k]
+    validWords.sort(key = <span class="key">lambda</span> x : (-x[<span class="num">1</span>], x[<span class="num">0</span>]))
+
+    <span class="key">for</span> word, cnt <span class="key">in</span> validWords:
+        print(word, cnt, sep = <span class="str">&quot; &quot;</span>)</code></pre></section></details>
+    </article>
+<article id="bai-8" aria-labelledby="title-8">
+    <div class="meta"><strong>Bài 08</strong><span>Thống kê</span><label><input type="checkbox" value="8"> Đã làm</label></div>
+    <h2 id="title-8">Thống kê từ chỉ gồm chữ cái</h2>
+    <div class="desc"><p>Đổi văn bản sang chữ thường. Mỗi từ là một dãy liên tiếp dài nhất chỉ gồm các chữ cái từ <code>a</code> đến <code>z</code>. Mọi ký tự khác, kể cả chữ số, đều ngắt từ. Hãy đếm số lần xuất hiện của từng từ.</p></div>
+    
+    <h3>Dữ liệu vào</h3><p>Dòng đầu chứa số nguyên dương <code>n</code>. Tiếp theo là n dòng văn bản.</p>
+    <h3>Kết quả</h3><p>Mỗi dòng in một từ viết thường và số lần xuất hiện, cách nhau một dấu cách. Sắp xếp theo số lần giảm dần, các từ cùng số lần được xếp theo thứ tự từ điển tăng dần.</p>
+    <div class="example"><h3>Ví dụ</h3><small>Mẫu đã lưu</small></div>
+    <div class="samples"><section class="panel"><div><b>Input</b><button class="copy" aria-label="Sao chép input"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>3
+PTIT duy tri hoc phi on dinh nam 2019 va khong tang trong nam 2020-2021 va 2021-2022!
+Khi dich benh xuat hien PTIT trich hon 6 ty dong ho tro sinh vien PTIT
+voi muc ho tro 500000 dong/sinh vien PTIT.</code></pre></section><section class="panel"><div><b>Output</b><button class="copy" aria-label="Sao chép output"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>ptit 4
+dong 2
+ho 2
+nam 2
+sinh 2
+tro 2
+va 2
+vien 2
+benh 1
+dich 1
+dinh 1
+duy 1
+hien 1
+hoc 1
+hon 1
+khi 1
+khong 1
+muc 1
+on 1
+phi 1
+tang 1
+tri 1
+trich 1
+trong 1
+ty 1
+voi 1
+xuat 1</code></pre></section></div>
+    <div class="why"><strong>Giải thích</strong><p>Cùng văn bản với bài 7, lần này các năm bị loại. Những từ chỉ xuất hiện một lần như benh và dich vẫn được in.</p></div>
+    
+    <details class="solution"><summary>Xem mã Python <span>Ex-8.py</span></summary><section class="panel"><div><b>Python 3</b><button class="copy" aria-label="Sao chép python 3"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code><span class="com"># import sys</span>
+<span class="key">import</span> re
+<span class="key">from</span> collections <span class="key">import</span> Counter
+
+<span class="key">if</span> __name__ == <span class="str">&#x27;__main__&#x27;</span>:
+    <span class="com"># data = sys.stdin.read()</span>
+
+    <span class="com"># lines = data.strip().split(&#x27;\n&#x27;)</span>
+
+    <span class="com"># firstLine = list(map(int, lines[0].split()))</span>
+    <span class="com"># k = firstLine[1]</span>
+
+    n = int(input())
+    lines = []
+    <span class="key">for</span> _ <span class="key">in</span> range(n):
+        lines.append(input())
+
+    text = <span class="str">&quot; &quot;</span>.join(lines[<span class="num">0</span>:]).lower()
+
+    words = re.findall(<span class="str">r&#x27;[a-z]+&#x27;</span>, text)
+    wordCount = Counter(words)
+
+    validWords = [(word, cnt) <span class="key">for</span> word, cnt <span class="key">in</span> wordCount.items()]
+    validWords.sort(key = <span class="key">lambda</span> x : (-x[<span class="num">1</span>], x[<span class="num">0</span>]))
+
+    <span class="key">for</span> word, cnt <span class="key">in</span> validWords:
+        <span class="key">if</span> word.isdigit():
+            <span class="key">continue</span>
+        print(word, cnt, sep = <span class="str">&quot; &quot;</span>)</code></pre></section></details>
+    </article>
+<article id="bai-9" aria-labelledby="title-9">
+    <div class="meta"><strong>Bài 09</strong><span>Đồ thị</span><label><input type="checkbox" value="9"> Đã làm</label></div>
+    <h2 id="title-9">Ngôi sao có tâm duy nhất</h2>
+    <div class="desc"><p>Cho đồ thị vô hướng đơn có n đỉnh và n − 1 cạnh. Kiểm tra xem có đúng một đỉnh nối với tất cả các đỉnh còn lại và mỗi đỉnh còn lại chỉ có một cạnh hay không.</p></div>
+    
+    <h3>Dữ liệu vào</h3><p>Dòng đầu chứa <code>n</code>. Mỗi dòng trong <code>n − 1</code> dòng tiếp theo chứa hai đầu mút <code>u v</code> của một cạnh. Các đỉnh được đánh số từ 1 đến n.</p>
+    <h3>Kết quả</h3><p>In <code>Yes</code> nếu thỏa mãn, ngược lại in <code>No</code>. Quy ước đồ thị chỉ có một đỉnh cho kết quả <code>Yes</code>.</p>
+    <div class="example"><h3>Ví dụ</h3><small>Ví dụ minh họa</small></div>
+    <div class="samples"><section class="panel"><div><b>Input</b><button class="copy" aria-label="Sao chép input"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>5
+3 1
+3 2
+3 4
+3 5</code></pre></section><section class="panel"><div><b>Output</b><button class="copy" aria-label="Sao chép output"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>Yes</code></pre></section></div>
+    <div class="why"><strong>Giải thích</strong><p>Đỉnh 3 nối với cả bốn đỉnh còn lại. Mỗi đỉnh 1, 2, 4, 5 chỉ nối với 3.</p></div>
+    <div class="note"><strong>Đối chiếu mã nguồn</strong><p>Với hai đỉnh và một cạnh, cả hai đỉnh đều có bậc 1. Chương trình buổi 1 in <code>No</code> vì có hai ứng viên làm tâm. Bài 5 buổi 2 dùng điều kiện khác.</p></div>
+    <details class="solution"><summary>Xem mã Python <span>Ex-9.py</span></summary><section class="panel"><div><b>Python 3</b><button class="copy" aria-label="Sao chép python 3"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code><span class="key">if</span> __name__ == <span class="str">&#x27;__main__&#x27;</span>:
+    n = int(input())
+    deg = [<span class="num">0</span>] * (n + <span class="num">1</span>)
+
+    <span class="key">for</span> i <span class="key">in</span> range(n - <span class="num">1</span>):
+        u, v = map(int, input().split())
+        deg[u] += <span class="num">1</span>
+        deg[v] += <span class="num">1</span>
+
+    <span class="key">if</span> n == <span class="num">1</span>:
+        print(<span class="str">&quot;Yes&quot;</span>)
+    <span class="key">else</span>:
+        cnt = <span class="num">0</span>
+        <span class="key">for</span> i <span class="key">in</span> range(<span class="num">1</span>, n + <span class="num">1</span>):
+            <span class="key">if</span> deg[i] == n - <span class="num">1</span>:
+                cnt += <span class="num">1</span>
+            <span class="key">elif</span> deg[i] != <span class="num">1</span>:
+                cnt -= <span class="num">1</span>
+                <span class="key">break</span>
+
+        <span class="key">if</span> cnt == <span class="num">1</span>:
+            print(<span class="str">&quot;Yes&quot;</span>)
+        <span class="key">else</span>:
+            print(<span class="str">&quot;No&quot;</span>)</code></pre></section></details>
+    </article>
+<article id="bai-10" aria-labelledby="title-10">
+    <div class="meta"><strong>Bài 10</strong><span>Số học</span><label><input type="checkbox" value="10"> Đã làm</label></div>
+    <h2 id="title-10">Đếm chữ số trong một đoạn</h2>
+    <div class="desc"><p>Viết liên tiếp các số nguyên từ số nhỏ hơn đến số lớn hơn trong hai số a, b, tính cả hai đầu mút. Đếm số lần xuất hiện của từng chữ số thập phân. Không thêm số 0 vào đầu các số.</p></div>
+    
+    <h3>Dữ liệu vào</h3><p>Dòng đầu chứa số bộ dữ liệu <code>T</code>. Mỗi bộ gồm hai số nguyên dương <code>a b</code>, có thể cho theo thứ tự bất kỳ.</p>
+    <h3>Kết quả</h3><p>Với mỗi bộ, in trên một dòng 10 số nguyên cách nhau bằng dấu cách, lần lượt là số lần xuất hiện của các chữ số từ 0 đến 9.</p>
+    <div class="example"><h3>Ví dụ</h3><small>Mẫu đã lưu</small></div>
+    <div class="samples"><section class="panel"><div><b>Input</b><button class="copy" aria-label="Sao chép input"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>3
+1 9
+10 456
+123 2437</code></pre></section><section class="panel"><div><b>Output</b><button class="copy" aria-label="Sao chép output"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code>0 1 1 1 1 1 1 1 1 1
+85 195 195 195 152 92 85 84 84 84
+661 1738 1206 770 700 662 662 662 661 661</code></pre></section></div>
+    <div class="why"><strong>Giải thích</strong><p>Trong đoạn từ 1 đến 9, chữ số 0 không xuất hiện và mỗi chữ số còn lại xuất hiện đúng một lần.</p></div>
+    
+    <details class="solution"><summary>Xem mã Python <span>Ex-10.py</span></summary><section class="panel"><div><b>Python 3</b><button class="copy" aria-label="Sao chép python 3"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg><span aria-live="polite">Sao chép</span></button></div><pre tabindex="0"><code><span class="key">import</span> sys
+
+<span class="key">def</span> cnt_up_to(num):
+    <span class="key">if</span> num &lt;= <span class="num">0</span>:
+        <span class="key">return</span> [<span class="num">0</span>] * <span class="num">10</span>
+
+    cnt = [<span class="num">0</span>] * <span class="num">10</span>
+    p = <span class="num">1</span>
+
+    <span class="key">while</span> p &lt;= num:
+        low = num % p
+        cur = (num // p) % <span class="num">10</span>
+        high = num // (p * <span class="num">10</span>)
+
+        <span class="key">for</span> i <span class="key">in</span> range(<span class="num">10</span>):
+            cnt[i] += high * p
+
+            <span class="key">if</span> cur &gt; i:
+                cnt[i] += p
+            <span class="key">elif</span> cur == i:
+                cnt[i] += low + <span class="num">1</span>
+        cnt[<span class="num">0</span>] -= p
+        p *= <span class="num">10</span>
+
+    <span class="key">return</span> cnt
+
+<span class="key">if</span> __name__ == <span class="str">&#x27;__main__&#x27;</span>:
+    data = list(map(int, sys.stdin.read().split()))
+
+    test = data[<span class="num">0</span>]
+    idx = <span class="num">1</span>
+
+    <span class="key">for</span> _ <span class="key">in</span> range(test):
+        <span class="key">if</span> idx &gt;= len(data):
+            <span class="key">break</span>
+
+        a, b = data[idx], data[idx + <span class="num">1</span>]
+        idx += <span class="num">2</span>
+
+        <span class="com"># swap</span>
+        <span class="key">if</span> a &gt; b: a, b = b, a
+
+        cntB = cnt_up_to(b)
+        cntA = cnt_up_to(a - <span class="num">1</span>)
+
+        ans = [cntB[i] - cntA[i] <span class="key">for</span> i <span class="key">in</span> range(<span class="num">10</span>)]
+        print(*ans)</code></pre></section></details>
+    </article>
+<footer><span>Python PTIT · Thực hành 01</span><a href="#top">Về đầu trang ↑</a></footer>
+</main></div>
+<script>const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const toc=one('#index'), mobile=matchMedia('(max-width:940px)'), links=all('.toc a'), cards=all('article'), boxes=all('article input');
+const fold=()=>toc.open=!mobile.matches;
+fold();
+mobile.addEventListener('change',fold);
+const storageKey='ptit-practice-'+document.body.className;
+try{
+ const done=JSON.parse(localStorage.getItem(storageKey)||'[]');
+ boxes.forEach(b=>b.checked=done.includes(b.value));
+}catch{}
+function progress(){
+ const done=boxes.filter(b=>b.checked).map(b=>b.value);
+ one('#status').textContent=done.length+' / '+boxes.length+' đã làm';
+ one('progress').value=done.length;
+ links.forEach((a,i)=>a.classList.toggle('done',boxes[i].checked));
+ try{localStorage.setItem(storageKey,JSON.stringify(done))}catch{}
+}
+boxes.forEach(b=>b.onchange=progress);
+progress();
+const plain=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
+const labels=cards.map(a=>plain(a.querySelector('.meta strong').textContent+' '+a.querySelector('.meta span').textContent+' '+a.querySelector('h2').textContent));
+const find=one('#find');
+find.oninput=()=>{
+ const q=plain(find.value);
+ links.forEach((a,i)=>a.hidden=!(labels[i].includes(q)||(i<10&&q===String(i+1))));
+ one('#empty').hidden=links.some(a=>!a.hidden);
+};
+find.onkeydown=e=>{if(e.key==='Enter')links.find(a=>!a.hidden)?.click()};
+links.forEach(a=>a.onclick=()=>{if(mobile.matches)toc.open=false});
+function active(){
+ const top=cards.map(a=>a.getBoundingClientRect().top);
+ let i=top.filter(y=>y<120).length-1;
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)i=links.length-1;
+ links.forEach((a,j)=>{if(j===Math.max(i,0))a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+let queued=false;
+function update(){if(!queued){queued=true;requestAnimationFrame(()=>{active();queued=false})}}
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
+document.addEventListener('toggle',update,true);active();
+one('#print').onclick=()=>window.print();
+all('.copy').forEach(btn=>btn.onclick=async()=>{
+ const pre=btn.closest('.panel').querySelector('pre'),msg=btn.querySelector('span');
+ let ok=false;
+ try{await navigator.clipboard.writeText(pre.textContent);ok=true}
+ catch{
+   const sel=getSelection(),range=document.createRange();
+   range.selectNodeContents(pre);sel.removeAllRanges();sel.addRange(range);
+   try{ok=document.execCommand('copy')}catch{}
+   if(ok)sel.removeAllRanges();
+ }
+ msg.textContent=ok?'Đã chép':'Đã chọn văn bản';
+ clearTimeout(btn.timer);btn.timer=setTimeout(()=>msg.textContent='Sao chép',1700);
+});</script></body></html>
