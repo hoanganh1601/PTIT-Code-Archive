@@ -26,7 +26,7 @@ Ba buổi gồm **27 bài**. Mỗi trang HTML có đề bài, dữ liệu mẫu,
 | 2 | Cấu trúc dữ liệu và thuật toán | 10 + 1 bổ sung | [Thuchanh2](Thuchanh2/) | [thuchanh2.html](docs/thuc-hanh/thuchanh2.html) |
 | 3 | Toán học và tối ưu | 6 | [Thuchanh3](Thuchanh3/) | [thuchanh3.html](docs/thuc-hanh/thuchanh3.html) |
 
-**Xem trên trình duyệt.** [Tải bản ZIP](https://github.com/hoanganh1601/Python-PTIT/archive/refs/heads/main.zip), giải nén rồi mở `docs/thuc-hanh/thuchanh1.html`. Giữ ba tệp HTML trong cùng thư mục để chuyển buổi, tìm bài, sao chép ví dụ và in đề.
+**Xem trên trình duyệt.** [Tải bản ZIP](https://github.com/hoanganh1601/PTIT-Code-Archive/archive/refs/heads/main.zip), giải nén rồi mở `python/docs/thuc-hanh/thuchanh1.html`. Giữ ba tệp HTML trong cùng thư mục để chuyển buổi, tìm bài, sao chép ví dụ và in đề.
 
 **Lưu ý cho buổi 2.** Bài 9 về đếm hình chữ nhật nằm ở mục `#Ex-9` trong [Ex-0.py](Thuchanh2/Ex-0.py). Tệp [Ex-9.py](Thuchanh2/Ex-9.py) giải bài bổ sung về hộp không nắp. [Ex-8.py](Thuchanh2/Ex-8.py) và [bai6.py](Thuchanh2/bai6.py) cùng giải bài ngôi sao ma thuật.
 
@@ -46,8 +46,8 @@ Ba buổi gồm **27 bài**. Mỗi trang HTML có đề bài, dữ liệu mẫu,
 Cài Python 3 và Git, sau đó chạy các lệnh sau trong terminal để thử bài [PY02005 – Cặp nghịch thế](List/PY02005.py).
 
 ```sh
-git clone https://github.com/hoanganh1601/Python-PTIT.git
-cd Python-PTIT
+git clone https://github.com/hoanganh1601/PTIT-Code-Archive.git
+cd PTIT-Code-Archive/python
 python List/PY02005.py
 ```
 
@@ -70,7 +70,7 @@ Ba cặp nghịch thế là `(2, 1)`, `(4, 1)` và `(4, 3)`. Trong mỗi cặp, 
 
 ### Các bài đọc tệp
 
-Đặt tệp dữ liệu vào **thư mục đang chạy lệnh**. Ví dụ, nếu chạy `python List/PYKT090.py` từ thư mục gốc `Python-PTIT`, hãy đặt `CONTACT.in` cạnh `README.md`.
+Đặt tệp dữ liệu vào **thư mục đang chạy lệnh**. Ví dụ, nếu chạy `python List/PYKT090.py` từ thư mục `PTIT-Code-Archive/python`, hãy đặt `CONTACT.in` cạnh `README.md` trong thư mục này.
 
 | Mã bài | Tệp đầu vào | Ghi chú |
 | :--- | :--- | :--- |
@@ -459,6 +459,6 @@ Các bài được xếp theo số thứ tự trên Code PTIT. Dấu **—** ở
 
 ## Góp ý
 
-Bạn có thể [mở issue](https://github.com/hoanganh1601/Python-PTIT/issues/new) kèm **mã bài**, **dữ liệu vào**, **kết quả mong đợi** và **kết quả thực tế**. Nếu gửi bản sửa, hãy kèm một ví dụ để người khác có thể kiểm tra lại.
+Bạn có thể [mở issue](https://github.com/hoanganh1601/PTIT-Code-Archive/issues/new) kèm **mã bài**, **dữ liệu vào**, **kết quả mong đợi** và **kết quả thực tế**. Nếu gửi bản sửa, hãy kèm một ví dụ để người khác có thể kiểm tra lại.
 
 [↑ Tra cứu nhanh](#tra-cứu-nhanh) · [Chạy thử](#chạy-thử) · [@hoanganh1601](https://github.com/hoanganh1601)

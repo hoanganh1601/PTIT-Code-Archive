@@ -6,7 +6,7 @@ My programming exercises and coursework from the **Posts and Telecommunications 
 
 | Course | Language | Topics | Original history |
 | --- | --- | --- | ---: |
-| [Python](python/) | Python | Data types, lists, ICPC exercises | [69 commits](https://github.com/hoanganh1601/PTIT-Code-Archive/commits/history-python-ptit) |
+| [Python](python/) | Python | Data types, lists, dictionaries, OOP, ICPC exercises | [318 commits](https://github.com/hoanganh1601/PTIT-Code-Archive/commits/aa5f144a1a747f24526a914905a9ebf1b7b0bdc1) |
 | [Data Structures and Algorithms](data-structures-and-algorithms/) | C++ | Trees, graphs, dynamic programming, sorting and searching | [407 commits](https://github.com/hoanganh1601/PTIT-Code-Archive/commits/history-dsa-ptit) |
 | [Discrete Math II](discrete-math-ii/) | C++ | Graph representations, connectivity, spanning trees | [51 commits](https://github.com/hoanganh1601/PTIT-Code-Archive/commits/history-discrete-math-ii) |
 | [Computer Architecture](computer-architecture/) | Assembly | Arithmetic, loops, strings and console I/O | [3 commits](https://github.com/hoanganh1601/PTIT-Code-Archive/commits/history-computer-architecture) |
@@ -20,6 +20,10 @@ cd PTIT-Code-Archive
 ```
 
 Open a course folder and choose an exercise. To find a CODE PTIT problem by ID, search for its filename in Python or C++, or its lowercase package name in Java.
+
+### Python coursework
+
+The [Python guide](python/README.md) lists **299 CODE PTIT solutions** by problem ID and topic. Open the [three HTML files](python/docs/thuc-hanh/) locally to read the practice problems, examples and solutions.
 
 ### Java coursework
 
@@ -35,6 +39,6 @@ For Maven and IntelliJ IDEA, open [`oop-java/Basic/pom.xml`](oop-java/Basic/pom.
 
 ## History and licensing
 
-The history links above point to tags in this archive. Each tag preserves a course's commits up to its import. GitHub's folder history starts at the new path, so use the tags to browse earlier changes.
+The history links above show each course's original commits through its latest import. The [first Python import](https://github.com/hoanganh1601/PTIT-Code-Archive/commits/history-python-ptit) is also available under the original tag. GitHub's folder history starts at the new path, so use the history links to browse earlier changes.
 
 The Data Structures and Algorithms coursework retains its [MIT license](data-structures-and-algorithms/LICENSE).
