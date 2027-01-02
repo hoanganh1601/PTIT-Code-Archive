@@ -1,0 +1,17 @@
+if __name__ == '__main__':
+    n = int(input())
+    a = list(map(int, input().split()))
+
+    maxVal = max(a)
+
+    ans = 0
+    cnt = 0
+
+    for x in a:
+        if x == maxVal:
+            cnt += 1
+            ans = max(ans, cnt)
+        else:
+            cnt = 0
+
+    print(ans)
